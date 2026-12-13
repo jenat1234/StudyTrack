@@ -12,7 +12,7 @@ class StudyTrackViewModelFactory(
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
         return when {
             modelClass.isAssignableFrom(HomeViewModel::class.java) ->
-                HomeViewModel(app.repository) as T
+                HomeViewModel(app.repository, app.userPreferences) as T
             modelClass.isAssignableFrom(SubjectsViewModel::class.java) ->
                 SubjectsViewModel(app.repository) as T
             modelClass.isAssignableFrom(RemindersViewModel::class.java) ->

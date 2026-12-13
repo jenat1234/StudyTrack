@@ -5,6 +5,8 @@ import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
 import androidx.room.TypeConverters
+import androidx.room.migration.Migration
+import androidx.sqlite.db.SupportSQLiteDatabase
 import com.studytrack.app.data.local.dao.ChapterDao
 import com.studytrack.app.data.local.dao.ExamDao
 import com.studytrack.app.data.local.dao.ReminderDao
@@ -24,7 +26,7 @@ import com.studytrack.app.data.local.entity.SubjectEntity
         StudySessionEntity::class,
         ExamEntity::class
     ],
-    version = 1,
+    version = 2,
     exportSchema = true
 )
 @TypeConverters(Converters::class)
@@ -39,13 +41,23 @@ abstract class StudyTrackDatabase : RoomDatabase() {
         @Volatile
         private var INSTANCE: StudyTrackDatabase? = null
 
+        val MIGRATION_1_2 = object : Migration(1, 2) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL(
+                    "ALTER TABLE reminders ADD COLUMN repeatInterval TEXT NOT NULL DEFAULT 'ONCE'"
+                )
+            }
+        }
+
         fun getInstance(context: Context): StudyTrackDatabase {
             return INSTANCE ?: synchronized(this) {
                 val instance = Room.databaseBuilder(
                     context.applicationContext,
                     StudyTrackDatabase::class.java,
                     "studytrack_database"
-                ).build()
+                )
+                    .addMigrations(MIGRATION_1_2)
+                    .build()
                 INSTANCE = instance
                 instance
             }

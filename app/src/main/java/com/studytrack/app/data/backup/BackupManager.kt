@@ -11,6 +11,7 @@ import com.studytrack.app.data.local.entity.ReminderEntity
 import com.studytrack.app.data.local.entity.StudySessionEntity
 import com.studytrack.app.data.local.entity.SubjectEntity
 import com.studytrack.app.data.local.model.ChapterStatus
+import com.studytrack.app.data.local.model.RepeatInterval
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.json.JSONArray
@@ -66,6 +67,7 @@ class BackupManager(
                             put("chapterId", r.chapterId)
                             put("scheduledAtMillis", r.scheduledAtMillis)
                             put("note", r.note)
+                            put("repeatInterval", r.repeatInterval.name)
                             put("isEnabled", r.isEnabled)
                             put("isCompleted", r.isCompleted)
                             put("completedAtMillis", r.completedAtMillis ?: JSONObject.NULL)
@@ -183,6 +185,9 @@ class BackupManager(
     private fun parseReminders(array: JSONArray): List<ReminderEntity> = buildList {
         for (i in 0 until array.length()) {
             val o = array.getJSONObject(i)
+            val repeat = runCatching {
+                RepeatInterval.valueOf(o.optString("repeatInterval", RepeatInterval.ONCE.name))
+            }.getOrDefault(RepeatInterval.ONCE)
             add(
                 ReminderEntity(
                     id = o.getLong("id"),
@@ -190,6 +195,7 @@ class BackupManager(
                     chapterId = o.getLong("chapterId"),
                     scheduledAtMillis = o.getLong("scheduledAtMillis"),
                     note = o.optString("note", ""),
+                    repeatInterval = repeat,
                     isEnabled = o.optBoolean("isEnabled", true),
                     isCompleted = o.optBoolean("isCompleted", false),
                     completedAtMillis = if (o.isNull("completedAtMillis")) null else o.getLong("completedAtMillis"),
@@ -234,6 +240,6 @@ class BackupManager(
     }
 
     companion object {
-        private const val BACKUP_VERSION = 1
+        private const val BACKUP_VERSION = 2
     }
 }

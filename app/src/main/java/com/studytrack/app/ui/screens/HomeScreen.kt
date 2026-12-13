@@ -7,6 +7,7 @@ import android.provider.Settings
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -24,15 +25,13 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.AlarmAdd
 import androidx.compose.material.icons.filled.Book
 import androidx.compose.material.icons.filled.CheckCircleOutline
 import androidx.compose.material.icons.filled.Event
+import androidx.compose.material.icons.filled.LocalFireDepartment
 import androidx.compose.material.icons.filled.MenuBook
 import androidx.compose.material.icons.filled.Settings
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -41,6 +40,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
@@ -52,7 +52,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -68,6 +70,7 @@ import com.studytrack.app.ui.components.PermissionBannerCard
 import com.studytrack.app.ui.components.ReminderEditorDialog
 import com.studytrack.app.ui.components.StudyTrackCard
 import com.studytrack.app.ui.components.SubjectDialog
+import com.studytrack.app.ui.theme.StatusInProgressColor
 import com.studytrack.app.ui.viewmodel.HomeViewModel
 import com.studytrack.app.ui.viewmodel.RemindersViewModel
 import com.studytrack.app.ui.viewmodel.SubjectsViewModel
@@ -168,6 +171,61 @@ fun HomeScreen(
                 }
             }
 
+            // Daily Study Goal & Streak Card
+            item {
+                StudyTrackCard {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Column {
+                            Text(
+                                text = stringResource(R.string.daily_goal_title),
+                                style = MaterialTheme.typography.titleMedium
+                            )
+                            Text(
+                                text = stringResource(
+                                    R.string.daily_goal_progress,
+                                    state.todayStudyMinutes,
+                                    state.dailyGoalMinutes
+                                ),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.primary,
+                                fontWeight = FontWeight.SemiBold
+                            )
+                        }
+                        Surface(
+                            shape = RoundedCornerShape(999.dp),
+                            color = StatusInProgressColor.copy(alpha = 0.15f)
+                        ) {
+                            Row(
+                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp),
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Default.LocalFireDepartment,
+                                    contentDescription = null,
+                                    tint = StatusInProgressColor,
+                                    modifier = Modifier.size(16.dp)
+                                )
+                                Spacer(modifier = Modifier.width(4.dp))
+                                Text(
+                                    text = stringResource(R.string.study_streak_badge, state.studyStreakDays),
+                                    style = MaterialTheme.typography.labelSmall,
+                                    fontWeight = FontWeight.Bold,
+                                    color = StatusInProgressColor
+                                )
+                            }
+                        }
+                    }
+                    Spacer(modifier = Modifier.height(10.dp))
+                    val goalProgress = if (state.dailyGoalMinutes <= 0) 0f
+                    else state.todayStudyMinutes.toFloat() / state.dailyGoalMinutes.toFloat()
+                    AnimatedProgressBar(progress = goalProgress)
+                }
+            }
+
             // Overall Study Progress
             item {
                 StudyTrackCard {
@@ -202,23 +260,29 @@ fun HomeScreen(
                 }
             }
 
-            // Nearest Exam Countdown
+            // Nearest Exam Countdown (Gradient Hero Card)
             item {
+                val gradientBrush = Brush.linearGradient(
+                    colors = listOf(
+                        MaterialTheme.colorScheme.primary,
+                        MaterialTheme.colorScheme.secondary
+                    )
+                )
                 Card(
                     onClick = onOpenExams,
-                    shape = RoundedCornerShape(18.dp),
-                    colors = CardDefaults.cardColors(
-                        containerColor = MaterialTheme.colorScheme.primary
-                    ),
+                    shape = RoundedCornerShape(20.dp),
+                    colors = CardDefaults.cardColors(containerColor = Color.Transparent),
                     modifier = Modifier.fillMaxWidth()
                 ) {
                     Row(
-                        modifier = Modifier.padding(16.dp),
+                        modifier = Modifier
+                            .background(gradientBrush)
+                            .padding(18.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Box(
                             modifier = Modifier
-                                .size(44.dp)
+                                .size(46.dp)
                                 .clip(CircleShape)
                                 .background(Color.White.copy(alpha = 0.2f)),
                             contentAlignment = Alignment.Center
@@ -249,7 +313,7 @@ fun HomeScreen(
                                 Text(
                                     text = DateTimeUtils.formatMediumDate(LocalDate.ofEpochDay(exam.examDateEpochDay)),
                                     style = MaterialTheme.typography.bodySmall,
-                                    color = MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.8f)
+                                    color = MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.85f)
                                 )
                             } else {
                                 Text(
@@ -277,7 +341,7 @@ fun HomeScreen(
                 }
             }
 
-            // Quick Actions
+            // Quick Actions (No Truncation)
             item {
                 Text(
                     text = stringResource(R.string.quick_actions),
@@ -286,52 +350,32 @@ fun HomeScreen(
                 Spacer(modifier = Modifier.height(8.dp))
                 Row(
                     modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    horizontalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
-                    FilledTonalButton(
-                        onClick = { showAddSubject = true },
+                    QuickActionTile(
+                        icon = Icons.Default.Book,
+                        label = stringResource(R.string.quick_subject),
+                        enabled = true,
+                        isPrimary = false,
                         modifier = Modifier.weight(1f),
-                        contentPadding = PaddingValues(horizontal = 8.dp, vertical = 10.dp)
-                    ) {
-                        Icon(Icons.Default.Book, contentDescription = null, modifier = Modifier.size(18.dp))
-                        Spacer(modifier = Modifier.width(4.dp))
-                        Text(
-                            text = stringResource(R.string.add_subject),
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                            style = MaterialTheme.typography.labelMedium
-                        )
-                    }
-                    FilledTonalButton(
-                        onClick = { showAddChapter = true },
+                        onClick = { showAddSubject = true }
+                    )
+                    QuickActionTile(
+                        icon = Icons.Default.MenuBook,
+                        label = stringResource(R.string.quick_chapter),
                         enabled = state.subjects.isNotEmpty(),
+                        isPrimary = false,
                         modifier = Modifier.weight(1f),
-                        contentPadding = PaddingValues(horizontal = 8.dp, vertical = 10.dp)
-                    ) {
-                        Icon(Icons.Default.MenuBook, contentDescription = null, modifier = Modifier.size(18.dp))
-                        Spacer(modifier = Modifier.width(4.dp))
-                        Text(
-                            text = stringResource(R.string.add_chapter),
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                            style = MaterialTheme.typography.labelMedium
-                        )
-                    }
-                    Button(
-                        onClick = { showAddReminder = true },
+                        onClick = { showAddChapter = true }
+                    )
+                    QuickActionTile(
+                        icon = Icons.Default.AlarmAdd,
+                        label = stringResource(R.string.quick_reminder),
                         enabled = state.subjects.any { it.chapters.isNotEmpty() },
+                        isPrimary = true,
                         modifier = Modifier.weight(1f),
-                        contentPadding = PaddingValues(horizontal = 8.dp, vertical = 10.dp)
-                    ) {
-                        Icon(Icons.Default.AlarmAdd, contentDescription = null, modifier = Modifier.size(18.dp))
-                        Spacer(modifier = Modifier.width(4.dp))
-                        Text(
-                            text = stringResource(R.string.add_reminder),
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                            style = MaterialTheme.typography.labelMedium
-                        )
-                    }
+                        onClick = { showAddReminder = true }
+                    )
                 }
             }
 
@@ -485,10 +529,60 @@ fun HomeScreen(
             title = stringResource(R.string.add_reminder),
             subjects = state.subjects,
             onDismiss = { showAddReminder = false },
-            onConfirm = { subjectId, chapterId, millis, note ->
-                remindersViewModel.addReminder(subjectId, chapterId, millis, note)
+            onConfirm = { subjectId, chapterId, millis, note, repeat ->
+                remindersViewModel.addReminder(subjectId, chapterId, millis, note, repeat)
                 showAddReminder = false
             }
         )
+    }
+}
+
+@Composable
+private fun QuickActionTile(
+    icon: ImageVector,
+    label: String,
+    enabled: Boolean,
+    isPrimary: Boolean,
+    modifier: Modifier = Modifier,
+    onClick: () -> Unit
+) {
+    val bgColor = when {
+        !enabled -> MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f)
+        isPrimary -> MaterialTheme.colorScheme.primary
+        else -> MaterialTheme.colorScheme.surfaceVariant
+    }
+    val fgColor = when {
+        !enabled -> MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f)
+        isPrimary -> MaterialTheme.colorScheme.onPrimary
+        else -> MaterialTheme.colorScheme.onSurface
+    }
+
+    Surface(
+        shape = RoundedCornerShape(16.dp),
+        color = bgColor,
+        modifier = modifier
+            .clip(RoundedCornerShape(16.dp))
+            .clickable(enabled = enabled, onClick = onClick)
+    ) {
+        Column(
+            modifier = Modifier.padding(vertical = 12.dp, horizontal = 8.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(4.dp)
+        ) {
+            Icon(
+                imageVector = icon,
+                contentDescription = label,
+                tint = fgColor,
+                modifier = Modifier.size(22.dp)
+            )
+            Text(
+                text = label,
+                color = fgColor,
+                style = MaterialTheme.typography.labelMedium,
+                fontWeight = FontWeight.SemiBold,
+                maxLines = 1,
+                softWrap = false
+            )
+        }
     }
 }

@@ -11,7 +11,6 @@ import kotlinx.coroutines.launch
 class ReminderActionReceiver : BroadcastReceiver() {
 
     override fun onReceive(context: Context, intent: Intent) {
-        if (intent.action != ACTION_MARK_DONE) return
         val reminderId = intent.getLongExtra(AlarmScheduler.EXTRA_REMINDER_ID, -1L)
         if (reminderId <= 0L) return
 
@@ -19,13 +18,31 @@ class ReminderActionReceiver : BroadcastReceiver() {
         CoroutineScope(Dispatchers.IO).launch {
             try {
                 val db = StudyTrackDatabase.getInstance(context)
-                db.reminderDao().setCompleted(
-                    reminderId = reminderId,
-                    completed = true,
-                    completedAtMillis = System.currentTimeMillis()
-                )
-                AlarmScheduler(context).cancelReminder(reminderId)
-                NotificationHelper.cancelNotification(context, reminderId)
+                when (intent.action) {
+                    ACTION_MARK_DONE -> {
+                        db.reminderDao().setCompleted(
+                            reminderId = reminderId,
+                            completed = true,
+                            completedAtMillis = System.currentTimeMillis()
+                        )
+                        AlarmScheduler(context).cancelReminder(reminderId)
+                        NotificationHelper.cancelNotification(context, reminderId)
+                    }
+                    ACTION_SNOOZE -> {
+                        val snoozeAt = System.currentTimeMillis() + 10 * 60_000L
+                        val existing = db.reminderDao().getReminderById(reminderId)
+                        if (existing != null) {
+                            db.reminderDao().update(
+                                existing.copy(
+                                    scheduledAtMillis = snoozeAt,
+                                    lastNotifiedAtMillis = null
+                                )
+                            )
+                        }
+                        AlarmScheduler(context).scheduleAtMillis(reminderId, snoozeAt)
+                        NotificationHelper.cancelNotification(context, reminderId)
+                    }
+                }
             } finally {
                 pendingResult.finish()
             }
@@ -34,5 +51,6 @@ class ReminderActionReceiver : BroadcastReceiver() {
 
     companion object {
         const val ACTION_MARK_DONE = "com.studytrack.app.ACTION_MARK_DONE"
+        const val ACTION_SNOOZE = "com.studytrack.app.ACTION_SNOOZE"
     }
 }

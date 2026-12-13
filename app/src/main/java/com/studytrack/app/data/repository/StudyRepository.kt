@@ -10,6 +10,7 @@ import com.studytrack.app.data.local.entity.StudySessionEntity
 import com.studytrack.app.data.local.entity.SubjectEntity
 import com.studytrack.app.data.local.model.ChapterStatus
 import com.studytrack.app.data.local.model.ReminderWithDetails
+import com.studytrack.app.data.local.model.RepeatInterval
 import com.studytrack.app.data.local.model.SubjectWithChapters
 import kotlinx.coroutines.flow.Flow
 
@@ -108,13 +109,15 @@ class StudyRepository(
         subjectId: Long,
         chapterId: Long,
         scheduledAtMillis: Long,
-        note: String
+        note: String,
+        repeatInterval: RepeatInterval = RepeatInterval.ONCE
     ): Long {
         val entity = ReminderEntity(
             subjectId = subjectId,
             chapterId = chapterId,
             scheduledAtMillis = scheduledAtMillis,
             note = note.trim(),
+            repeatInterval = repeatInterval,
             isEnabled = true,
             isCompleted = false
         )

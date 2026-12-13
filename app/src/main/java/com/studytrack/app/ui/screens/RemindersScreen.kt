@@ -27,6 +27,7 @@ import androidx.compose.material.icons.filled.ChevronLeft
 import androidx.compose.material.icons.filled.ChevronRight
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Edit
+import androidx.compose.material.icons.filled.Repeat
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FloatingActionButton
@@ -59,6 +60,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.studytrack.app.R
 import com.studytrack.app.data.local.entity.ReminderEntity
 import com.studytrack.app.data.local.model.ReminderWithDetails
+import com.studytrack.app.data.local.model.RepeatInterval
 import com.studytrack.app.ui.components.ReminderEditorDialog
 import com.studytrack.app.ui.components.StudyTrackCard
 import com.studytrack.app.ui.theme.StatusCompletedColor
@@ -115,7 +117,6 @@ fun RemindersScreen(
             contentPadding = PaddingValues(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-            // List vs Calendar Segmented Toggle
             item {
                 SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
                     SegmentedButton(
@@ -213,8 +214,8 @@ fun RemindersScreen(
             title = stringResource(R.string.add_reminder),
             subjects = state.subjects,
             onDismiss = { showAddDialog = false },
-            onConfirm = { subId, chapId, millis, note ->
-                remindersViewModel.addReminder(subId, chapId, millis, note)
+            onConfirm = { subId, chapId, millis, note, repeat ->
+                remindersViewModel.addReminder(subId, chapId, millis, note, repeat)
                 showAddDialog = false
             }
         )
@@ -228,9 +229,10 @@ fun RemindersScreen(
             initialChapterId = existing.chapterId,
             initialScheduledMillis = existing.scheduledAtMillis,
             initialNote = existing.note,
+            initialRepeat = existing.repeatInterval,
             onDismiss = { editingReminder = null },
-            onConfirm = { subId, chapId, millis, note ->
-                remindersViewModel.updateReminder(existing, subId, chapId, millis, note)
+            onConfirm = { subId, chapId, millis, note, repeat ->
+                remindersViewModel.updateReminder(existing, subId, chapId, millis, note, repeat)
                 editingReminder = null
             }
         )
@@ -272,6 +274,30 @@ private fun ReminderRowCard(
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.SemiBold
                 )
+            }
+            if (reminder.repeatInterval != RepeatInterval.ONCE) {
+                val repeatText = if (reminder.repeatInterval == RepeatInterval.DAILY) {
+                    stringResource(R.string.repeat_daily)
+                } else {
+                    stringResource(R.string.repeat_weekly)
+                }
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    modifier = Modifier.padding(end = 6.dp)
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.Repeat,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.primary,
+                        modifier = Modifier.size(14.dp)
+                    )
+                    Spacer(modifier = Modifier.width(3.dp))
+                    Text(
+                        text = repeatText,
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.primary
+                    )
+                }
             }
             if (reminder.isCompleted) {
                 StatusPill(stringResource(R.string.completed_badge), StatusCompletedColor)
@@ -368,7 +394,7 @@ private fun RoutineCalendarCard(
     val locale = Locale.getDefault()
     val today = DateTimeUtils.today()
     val firstDayOfMonth = currentMonth.atDay(1)
-    val firstDayOffset = firstDayOfMonth.dayOfWeek.value % 7 // Sunday = 0
+    val firstDayOffset = firstDayOfMonth.dayOfWeek.value % 7
     val daysInMonth = currentMonth.lengthOfMonth()
 
     StudyTrackCard {

@@ -94,7 +94,7 @@ fun StatisticsScreen(
             contentPadding = PaddingValues(16.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
-            // Study Timer Card (Records Actual Study Time)
+            // Study Timer Card with Stopwatch / Pomodoro 25m mode
             item {
                 StudyTrackCard {
                     Row(
@@ -118,8 +118,28 @@ fun StatisticsScreen(
                     }
 
                     Spacer(modifier = Modifier.height(10.dp))
+                    SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
+                        SegmentedButton(
+                            selected = !state.timer.isPomodoroMode,
+                            enabled = !state.timer.isRunning && !state.timer.isPaused,
+                            onClick = { statisticsViewModel.setPomodoroMode(false) },
+                            shape = SegmentedButtonDefaults.itemShape(index = 0, count = 2)
+                        ) {
+                            Text(stringResource(R.string.mode_stopwatch))
+                        }
+                        SegmentedButton(
+                            selected = state.timer.isPomodoroMode,
+                            enabled = !state.timer.isRunning && !state.timer.isPaused,
+                            onClick = { statisticsViewModel.setPomodoroMode(true) },
+                            shape = SegmentedButtonDefaults.itemShape(index = 1, count = 2)
+                        ) {
+                            Text(stringResource(R.string.mode_pomodoro))
+                        }
+                    }
+
+                    Spacer(modifier = Modifier.height(12.dp))
                     Text(
-                        text = DateTimeUtils.formatDurationSeconds(state.timer.elapsedSeconds),
+                        text = DateTimeUtils.formatDurationSeconds(state.timer.displaySeconds),
                         style = MaterialTheme.typography.headlineLarge,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.primary,
@@ -288,7 +308,6 @@ fun StatisticsScreen(
                 }
             }
 
-            // Daily / Weekly / Monthly Selector
             item {
                 SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
                     StatsPeriod.entries.forEachIndexed { idx, period ->
@@ -308,7 +327,6 @@ fun StatisticsScreen(
                 }
             }
 
-            // Summary Stat Cards
             item {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
@@ -351,7 +369,6 @@ fun StatisticsScreen(
                 }
             }
 
-            // 7-Day Bar Chart
             item {
                 StudyTrackCard {
                     Text(
@@ -363,7 +380,6 @@ fun StatisticsScreen(
                 }
             }
 
-            // Subject Progress Breakdown
             if (state.subjects.isNotEmpty()) {
                 item {
                     StudyTrackCard {
@@ -402,7 +418,6 @@ fun StatisticsScreen(
                 }
             }
 
-            // Recent Recorded Study Sessions
             item {
                 Text(
                     text = stringResource(R.string.recent_sessions),

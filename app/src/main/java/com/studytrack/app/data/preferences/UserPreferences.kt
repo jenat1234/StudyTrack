@@ -24,6 +24,9 @@ class UserPreferences(context: Context) {
     private val _appLanguage = MutableStateFlow(loadAppLanguage())
     val appLanguage: StateFlow<AppLanguage> = _appLanguage.asStateFlow()
 
+    private val _dailyGoalMinutes = MutableStateFlow(prefs.getInt(KEY_DAILY_GOAL_MINUTES, 120))
+    val dailyGoalMinutes: StateFlow<Int> = _dailyGoalMinutes.asStateFlow()
+
     private fun loadThemeMode(): ThemeMode {
         val raw = prefs.getString(KEY_THEME_MODE, ThemeMode.SYSTEM.name) ?: ThemeMode.SYSTEM.name
         return runCatching { ThemeMode.valueOf(raw) }.getOrDefault(ThemeMode.SYSTEM)
@@ -44,8 +47,15 @@ class UserPreferences(context: Context) {
         _appLanguage.value = language
     }
 
+    fun setDailyGoalMinutes(minutes: Int) {
+        val safe = minutes.coerceIn(15, 720)
+        prefs.edit().putInt(KEY_DAILY_GOAL_MINUTES, safe).apply()
+        _dailyGoalMinutes.value = safe
+    }
+
     companion object {
         private const val KEY_THEME_MODE = "theme_mode"
         private const val KEY_APP_LANGUAGE = "app_language"
+        private const val KEY_DAILY_GOAL_MINUTES = "daily_goal_minutes"
     }
 }

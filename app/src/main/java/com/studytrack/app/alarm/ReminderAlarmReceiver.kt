@@ -3,7 +3,10 @@ package com.studytrack.app.alarm
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
+import com.studytrack.app.R
 import com.studytrack.app.data.local.StudyTrackDatabase
+import com.studytrack.app.data.local.model.RepeatInterval
+import com.studytrack.app.util.DateTimeUtils
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -32,7 +35,7 @@ class ReminderAlarmReceiver : BroadcastReceiver() {
                     return@launch
                 }
 
-                val subjectName = details.subject?.name ?: context.getString(com.studytrack.app.R.string.app_name)
+                val subjectName = details.subject?.name ?: context.getString(R.string.app_name)
                 val chapterName = details.chapter?.name ?: ""
 
                 db.reminderDao().markNotified(reminderId, System.currentTimeMillis())
@@ -44,6 +47,23 @@ class ReminderAlarmReceiver : BroadcastReceiver() {
                     chapterName = chapterName,
                     note = reminder.note
                 )
+
+                // If repeating (Daily or Weekly), schedule the next occurrence automatically
+                if (reminder.repeatInterval != RepeatInterval.ONCE) {
+                    val currentLocal = DateTimeUtils.epochMillisToLocalDateTime(reminder.scheduledAtMillis)
+                    val nextLocal = when (reminder.repeatInterval) {
+                        RepeatInterval.DAILY -> currentLocal.plusDays(1)
+                        RepeatInterval.WEEKLY -> currentLocal.plusWeeks(1)
+                        RepeatInterval.ONCE -> currentLocal
+                    }
+                    val nextMillis = nextLocal.atZone(DateTimeUtils.localZone()).toInstant().toEpochMilli()
+                    val nextReminder = reminder.copy(
+                        scheduledAtMillis = nextMillis,
+                        lastNotifiedAtMillis = null
+                    )
+                    db.reminderDao().update(nextReminder)
+                    AlarmScheduler(context).scheduleReminder(nextReminder)
+                }
             } finally {
                 pendingResult.finish()
             }

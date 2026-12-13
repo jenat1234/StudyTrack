@@ -28,6 +28,9 @@
     <string name="home_greeting">Study Dashboard</string>
     <string name="overall_progress">Overall Study Progress</string>
     <string name="chapters_completed_summary">%1$d of %2$d chapters completed</string>
+    <string name="daily_goal_title">Today\'s Study Goal</string>
+    <string name="daily_goal_progress">%1$d / %2$d min</string>
+    <string name="study_streak_badge">%1$d day streak</string>
     <string name="todays_reminders">Today\'s Study Reminders</string>
     <string name="no_reminders_today">No study reminders scheduled for today.</string>
     <string name="upcoming_tasks">Upcoming Study Tasks</string>
@@ -35,6 +38,9 @@
     <string name="nearest_exam">Nearest Upcoming Exam</string>
     <string name="no_exams_scheduled">No upcoming exams added yet.</string>
     <string name="quick_actions">Quick Actions</string>
+    <string name="quick_subject">Subject</string>
+    <string name="quick_chapter">Chapter</string>
+    <string name="quick_reminder">Reminder</string>
     <string name="add_subject">Add Subject</string>
     <string name="add_chapter">Add Chapter</string>
     <string name="add_reminder">Add Reminder</string>
@@ -83,6 +89,10 @@
     <string name="select_chapter">Select Chapter</string>
     <string name="select_date">Select Date</string>
     <string name="select_time">Select Time</string>
+    <string name="repeat_label">Repeat</string>
+    <string name="repeat_once">Once</string>
+    <string name="repeat_daily">Daily</string>
+    <string name="repeat_weekly">Weekly</string>
     <string name="reminder_note">Note (Optional)</string>
     <string name="reminder_note_hint">e.g. Solve practice problems 1-15</string>
     <string name="edit_reminder">Edit Reminder</string>
@@ -97,9 +107,10 @@
     <string name="error_past_reminder_warning">Selected time is in the past. Please choose a future time.</string>
 
     <!-- Permissions & Notifications -->
-    <string name="notification_channel_name">Study Reminders</string>
-    <string name="notification_channel_desc">Chapter-based study reminder notifications</string>
+    <string name="notification_channel_name">Study Alarms</string>
+    <string name="notification_channel_desc">Chapter-based study alarm reminders</string>
     <string name="notification_action_done">Mark Done</string>
+    <string name="notification_action_snooze">Snooze 10m</string>
     <string name="permission_notification_title">Enable Notifications</string>
     <string name="permission_notification_desc">Allow notifications so StudyTrack can alert you for scheduled chapter reminders even when closed.</string>
     <string name="permission_exact_alarm_title">Allow Exact Alarms</string>
@@ -110,6 +121,8 @@
     <!-- Statistics & Study Timer -->
     <string name="statistics_title">Study Statistics</string>
     <string name="study_timer">Study Timer</string>
+    <string name="mode_stopwatch">Stopwatch</string>
+    <string name="mode_pomodoro">Pomodoro 25m</string>
     <string name="timer_running">Studying…</string>
     <string name="timer_paused">Paused</string>
     <string name="timer_ready">Ready to study</string>
@@ -160,6 +173,8 @@
     <string name="lang_system">System Default</string>
     <string name="lang_english">English</string>
     <string name="lang_bangla">বাংলা (Bangla)</string>
+    <string name="daily_goal_setting">Daily Study Goal</string>
+    <string name="daily_goal_minutes_value">%1$d minutes / day</string>
     <string name="data_management_section">Data &amp; Backup</string>
     <string name="export_backup">Export Backup (JSON)</string>
     <string name="export_backup_desc">Save all subjects, chapters, reminders, sessions, and exams to a file.</string>
@@ -171,4 +186,7 @@
     <string name="permissions_section">Permissions &amp; Reliability</string>
     <string name="about_section">About StudyTrack</string>
     <string name="about_desc">Offline-first student study planner. All data is stored locally on your device.</string>
+    <string name="developed_by">Developed by Md. Jenadin Jenat Alif</string>
+    <string name="developer_facebook">Facebook Profile</string>
+    <string name="app_version">Version 1.1.0</string>
 </resources>

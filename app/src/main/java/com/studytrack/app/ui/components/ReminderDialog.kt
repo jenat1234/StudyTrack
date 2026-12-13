@@ -17,6 +17,7 @@ import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExposedDropdownMenuBox
 import androidx.compose.material3.ExposedDropdownMenuDefaults
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.MenuAnchorType
@@ -37,10 +38,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.studytrack.app.R
+import com.studytrack.app.data.local.model.RepeatInterval
 import com.studytrack.app.data.local.model.SubjectWithChapters
 import com.studytrack.app.util.DateTimeUtils
 import java.time.Instant
-import java.time.LocalDate
 import java.time.LocalTime
 import java.time.ZoneOffset
 
@@ -53,8 +54,9 @@ fun ReminderEditorDialog(
     initialChapterId: Long? = null,
     initialScheduledMillis: Long? = null,
     initialNote: String = "",
+    initialRepeat: RepeatInterval = RepeatInterval.ONCE,
     onDismiss: () -> Unit,
-    onConfirm: (subjectId: Long, chapterId: Long, scheduledAtMillis: Long, note: String) -> Unit
+    onConfirm: (subjectId: Long, chapterId: Long, scheduledAtMillis: Long, note: String, repeat: RepeatInterval) -> Unit
 ) {
     val subjectsWithChapters = remember(subjects) {
         subjects.filter { it.chapters.isNotEmpty() }
@@ -93,6 +95,7 @@ fun ReminderEditorDialog(
     var selectedDate by remember { mutableStateOf(initialDateTime.toLocalDate()) }
     var selectedTime by remember { mutableStateOf(initialDateTime.toLocalTime().withSecond(0).withNano(0)) }
     var note by remember { mutableStateOf(initialNote) }
+    var selectedRepeat by remember { mutableStateOf(initialRepeat) }
     var showPastWarning by remember { mutableStateOf(false) }
 
     var subjectExpanded by remember { mutableStateOf(false) }
@@ -110,8 +113,7 @@ fun ReminderEditorDialog(
             if (subjectsWithChapters.isEmpty()) {
                 Text(stringResource(R.string.error_no_subjects_for_reminder))
             } else {
-                Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                    // Subject Picker
+                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     ExposedDropdownMenuBox(
                         expanded = subjectExpanded,
                         onExpandedChange = { subjectExpanded = it }
@@ -143,7 +145,6 @@ fun ReminderEditorDialog(
                         }
                     }
 
-                    // Chapter Picker
                     ExposedDropdownMenuBox(
                         expanded = chapterExpanded,
                         onExpandedChange = { chapterExpanded = it }
@@ -174,7 +175,6 @@ fun ReminderEditorDialog(
                         }
                     }
 
-                    // Date & Time Buttons
                     Row(
                         horizontalArrangement = Arrangement.spacedBy(8.dp),
                         modifier = Modifier.fillMaxWidth()
@@ -196,6 +196,28 @@ fun ReminderEditorDialog(
                             Spacer(modifier = Modifier.width(6.dp))
                             val previewMillis = DateTimeUtils.combineDateAndTimeToMillis(selectedDate, selectedTime)
                             Text(DateTimeUtils.formatTime(previewMillis))
+                        }
+                    }
+
+                    Text(
+                        text = stringResource(R.string.repeat_label),
+                        style = MaterialTheme.typography.labelMedium
+                    )
+                    Row(
+                        horizontalArrangement = Arrangement.spacedBy(6.dp),
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        RepeatInterval.entries.forEach { interval ->
+                            val label = when (interval) {
+                                RepeatInterval.ONCE -> stringResource(R.string.repeat_once)
+                                RepeatInterval.DAILY -> stringResource(R.string.repeat_daily)
+                                RepeatInterval.WEEKLY -> stringResource(R.string.repeat_weekly)
+                            }
+                            FilterChip(
+                                selected = selectedRepeat == interval,
+                                onClick = { selectedRepeat = interval },
+                                label = { Text(label, style = MaterialTheme.typography.labelSmall) }
+                            )
                         }
                     }
 
@@ -225,7 +247,7 @@ fun ReminderEditorDialog(
                     if (millis <= System.currentTimeMillis()) {
                         showPastWarning = true
                     } else if (selectedSubjectId > 0L && selectedChapterId > 0L) {
-                        onConfirm(selectedSubjectId, selectedChapterId, millis, note)
+                        onConfirm(selectedSubjectId, selectedChapterId, millis, note, selectedRepeat)
                     }
                 }) {
                     Text(stringResource(R.string.save))

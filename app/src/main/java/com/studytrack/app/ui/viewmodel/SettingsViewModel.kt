@@ -23,6 +23,7 @@ class SettingsViewModel(
 
     val themeMode: StateFlow<ThemeMode> = userPreferences.themeMode
     val appLanguage: StateFlow<AppLanguage> = userPreferences.appLanguage
+    val dailyGoalMinutes: StateFlow<Int> = userPreferences.dailyGoalMinutes
 
     private val _statusMessage = MutableStateFlow<String?>(null)
     val statusMessage: StateFlow<String?> = _statusMessage.asStateFlow()
@@ -39,6 +40,10 @@ class SettingsViewModel(
             LocaleListCompat.forLanguageTags(language.tag)
         }
         AppCompatDelegate.setApplicationLocales(locales)
+    }
+
+    fun setDailyGoalMinutes(minutes: Int) {
+        userPreferences.setDailyGoalMinutes(minutes)
     }
 
     fun canScheduleExactAlarms(): Boolean = alarmScheduler.canScheduleExactAlarms()

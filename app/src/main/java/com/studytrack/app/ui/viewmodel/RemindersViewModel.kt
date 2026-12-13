@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.studytrack.app.data.local.entity.ReminderEntity
 import com.studytrack.app.data.local.model.ReminderWithDetails
+import com.studytrack.app.data.local.model.RepeatInterval
 import com.studytrack.app.data.local.model.SubjectWithChapters
 import com.studytrack.app.data.repository.StudyRepository
 import com.studytrack.app.util.DateTimeUtils
@@ -121,9 +122,15 @@ class RemindersViewModel(
         _currentMonth.value = _currentMonth.value.plusMonths(delta)
     }
 
-    fun addReminder(subjectId: Long, chapterId: Long, scheduledAtMillis: Long, note: String) {
+    fun addReminder(
+        subjectId: Long,
+        chapterId: Long,
+        scheduledAtMillis: Long,
+        note: String,
+        repeatInterval: RepeatInterval = RepeatInterval.ONCE
+    ) {
         viewModelScope.launch {
-            repository.addReminder(subjectId, chapterId, scheduledAtMillis, note)
+            repository.addReminder(subjectId, chapterId, scheduledAtMillis, note, repeatInterval)
         }
     }
 
@@ -132,7 +139,8 @@ class RemindersViewModel(
         subjectId: Long,
         chapterId: Long,
         scheduledAtMillis: Long,
-        note: String
+        note: String,
+        repeatInterval: RepeatInterval = existing.repeatInterval
     ) {
         viewModelScope.launch {
             repository.updateReminder(
@@ -140,7 +148,8 @@ class RemindersViewModel(
                     subjectId = subjectId,
                     chapterId = chapterId,
                     scheduledAtMillis = scheduledAtMillis,
-                    note = note
+                    note = note,
+                    repeatInterval = repeatInterval
                 )
             )
         }

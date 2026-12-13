@@ -28,6 +28,9 @@
     <string name="home_greeting">স্টাডি ড্যাশবোর্ড</string>
     <string name="overall_progress">সামগ্রিক পড়ার অগ্রগতি</string>
     <string name="chapters_completed_summary">%2$dটি অধ্যায়ের মধ্যে %1$dটি সম্পন্ন</string>
+    <string name="daily_goal_title">আজকের পড়ার লক্ষ্য</string>
+    <string name="daily_goal_progress">%1$d / %2$d মি.</string>
+    <string name="study_streak_badge">%1$d দিনের স্ট্রিক</string>
     <string name="todays_reminders">আজকের স্টাডি রিমাইন্ডার</string>
     <string name="no_reminders_today">আজকের জন্য কোনো স্টাডি রিমাইন্ডার নেই।</string>
     <string name="upcoming_tasks">আসন্ন পড়ার কাজ</string>
@@ -35,6 +38,9 @@
     <string name="nearest_exam">নিকটতম পরীক্ষা</string>
     <string name="no_exams_scheduled">এখনো কোনো পরীক্ষা যোগ করা হয়নি।</string>
     <string name="quick_actions">দ্রুত অ্যাকশন</string>
+    <string name="quick_subject">বিষয়</string>
+    <string name="quick_chapter">অধ্যায়</string>
+    <string name="quick_reminder">রিমাইন্ডার</string>
     <string name="add_subject">বিষয় যোগ</string>
     <string name="add_chapter">অধ্যায় যোগ</string>
     <string name="add_reminder">রিমাইন্ডার</string>
@@ -83,6 +89,10 @@
     <string name="select_chapter">অধ্যায় নির্বাচন করুন</string>
     <string name="select_date">তারিখ নির্বাচন করুন</string>
     <string name="select_time">সময় নির্বাচন করুন</string>
+    <string name="repeat_label">পুনরাবৃত্তি</string>
+    <string name="repeat_once">একবার</string>
+    <string name="repeat_daily">প্রতিদিন</string>
+    <string name="repeat_weekly">প্রতি সপ্তাহে</string>
     <string name="reminder_note">নোট (ঐচ্ছিক)</string>
     <string name="reminder_note_hint">যেমন: অনুশীলনী ১-১৫ সমাধান</string>
     <string name="edit_reminder">রিমাইন্ডার সম্পাদনা</string>
@@ -97,9 +107,10 @@
     <string name="error_past_reminder_warning">নির্বাচিত সময় অতীতে। অনুগ্রহ করে ভবিষ্যতের সময় নির্বাচন করুন।</string>
 
     <!-- Permissions & Notifications -->
-    <string name="notification_channel_name">স্টাডি রিমাইন্ডার</string>
-    <string name="notification_channel_desc">অধ্যায়ভিত্তিক পড়ার রিমাইন্ডার নোটিফিকেশন</string>
+    <string name="notification_channel_name">স্টাডি অ্যালার্ম</string>
+    <string name="notification_channel_desc">অধ্যায়ভিত্তিক পড়ার অ্যালার্ম রিমাইন্ডার</string>
     <string name="notification_action_done">সম্পন্ন</string>
+    <string name="notification_action_snooze">স্নুজ ১০মি.</string>
     <string name="permission_notification_title">নোটিফিকেশন চালু করুন</string>
     <string name="permission_notification_desc">অ্যাপ বন্ধ থাকলেও সময়মতো পড়ার রিমাইন্ডার পেতে নোটিফিকেশন অনুমতি দিন।</string>
     <string name="permission_exact_alarm_title">সঠিক সময়ের অ্যালার্ম অনুমতি</string>
@@ -110,6 +121,8 @@
     <!-- Statistics & Study Timer -->
     <string name="statistics_title">পড়ার পরিসংখ্যান</string>
     <string name="study_timer">স্টাডি টাইমার</string>
+    <string name="mode_stopwatch">স্টপওয়াচ</string>
+    <string name="mode_pomodoro">পোমোডোরো ২৫মি.</string>
     <string name="timer_running">পড়া চলছে…</string>
     <string name="timer_paused">বিরতি</string>
     <string name="timer_ready">পড়ার জন্য প্রস্তুত</string>
@@ -160,6 +173,8 @@
     <string name="lang_system">সিস্টেম ডিফল্ট</string>
     <string name="lang_english">English</string>
     <string name="lang_bangla">বাংলা (Bangla)</string>
+    <string name="daily_goal_setting">দৈনিক পড়ার লক্ষ্য</string>
+    <string name="daily_goal_minutes_value">%1$d মিনিট / দিন</string>
     <string name="data_management_section">ডেটা ও ব্যাকআপ</string>
     <string name="export_backup">ব্যাকআপ এক্সপোর্ট (JSON)</string>
     <string name="export_backup_desc">সকল বিষয়, অধ্যায়, রিমাইন্ডার, সেশন এবং পরীক্ষা ফাইলে সংরক্ষণ করুন।</string>
@@ -171,4 +186,7 @@
     <string name="permissions_section">অনুমতি ও নির্ভরযোগ্যতা</string>
     <string name="about_section">StudyTrack সম্পর্কে</string>
     <string name="about_desc">সম্পূর্ণ অফলাইন স্টুডেন্ট স্টাডি প্ল্যানার। আপনার সকল ডেটা ডিভাইসে নিরাপদে সংরক্ষিত থাকে।</string>
+    <string name="developed_by">ডেভেলপার: Md. Jenadin Jenat Alif</string>
+    <string name="developer_facebook">Facebook প্রোফাইল</string>
+    <string name="app_version">সংস্করণ ১.১.০</string>
 </resources>

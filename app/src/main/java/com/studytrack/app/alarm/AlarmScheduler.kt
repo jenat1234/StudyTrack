@@ -29,26 +29,29 @@ class AlarmScheduler(private val context: Context) {
         if (reminder.scheduledAtMillis <= now) {
             return
         }
+        scheduleAtMillis(reminder.id, reminder.scheduledAtMillis)
+    }
 
-        val pendingIntent = buildPendingIntent(reminder.id)
+    fun scheduleAtMillis(reminderId: Long, triggerAtMillis: Long) {
+        val pendingIntent = buildPendingIntent(reminderId)
         try {
             if (canScheduleExactAlarms()) {
                 alarmManager.setExactAndAllowWhileIdle(
                     AlarmManager.RTC_WAKEUP,
-                    reminder.scheduledAtMillis,
+                    triggerAtMillis,
                     pendingIntent
                 )
             } else {
                 alarmManager.setAndAllowWhileIdle(
                     AlarmManager.RTC_WAKEUP,
-                    reminder.scheduledAtMillis,
+                    triggerAtMillis,
                     pendingIntent
                 )
             }
         } catch (_: SecurityException) {
             alarmManager.setAndAllowWhileIdle(
                 AlarmManager.RTC_WAKEUP,
-                reminder.scheduledAtMillis,
+                triggerAtMillis,
                 pendingIntent
             )
         }

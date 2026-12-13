@@ -18,6 +18,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.NavType
@@ -111,6 +112,8 @@ fun StudyTrackNav(app: StudyTrackApplication) {
                             label = {
                                 Text(
                                     text = stringResource(item.labelRes),
+                                    fontSize = 11.sp,
+                                    softWrap = false,
                                     maxLines = 1,
                                     overflow = TextOverflow.Ellipsis
                                 )

@@ -1,6 +1,7 @@
 package com.studytrack.app.ui.screens
 
 import android.content.Intent
+import android.net.Uri
 import android.os.Build
 import android.provider.Settings
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -14,11 +15,16 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.OpenInNew
+import androidx.compose.material.icons.filled.Person
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -56,6 +62,7 @@ fun SettingsScreen(
 ) {
     val themeMode by settingsViewModel.themeMode.collectAsStateWithLifecycle()
     val appLanguage by settingsViewModel.appLanguage.collectAsStateWithLifecycle()
+    val dailyGoalMinutes by settingsViewModel.dailyGoalMinutes.collectAsStateWithLifecycle()
     val statusMessage by settingsViewModel.statusMessage.collectAsStateWithLifecycle()
 
     val context = LocalContext.current
@@ -123,6 +130,36 @@ fun SettingsScreen(
             contentPadding = PaddingValues(16.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
+            // Daily Study Goal Section
+            item {
+                StudyTrackCard {
+                    Text(
+                        text = stringResource(R.string.daily_goal_setting),
+                        style = MaterialTheme.typography.titleMedium
+                    )
+                    Spacer(modifier = Modifier.height(4.dp))
+                    Text(
+                        text = stringResource(R.string.daily_goal_minutes_value, dailyGoalMinutes),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.primary,
+                        fontWeight = FontWeight.SemiBold
+                    )
+                    Spacer(modifier = Modifier.height(8.dp))
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        listOf(60, 90, 120, 180).forEach { mins ->
+                            FilterChip(
+                                selected = dailyGoalMinutes == mins,
+                                onClick = { settingsViewModel.setDailyGoalMinutes(mins) },
+                                label = { Text("${mins}m") }
+                            )
+                        }
+                    }
+                }
+            }
+
             // Theme Section
             item {
                 StudyTrackCard {
@@ -245,7 +282,7 @@ fun SettingsScreen(
                 }
             }
 
-            // About Section
+            // About & Developer Credit Section
             item {
                 StudyTrackCard {
                     Text(
@@ -254,10 +291,47 @@ fun SettingsScreen(
                     )
                     Spacer(modifier = Modifier.height(4.dp))
                     Text(
+                        text = stringResource(R.string.app_version),
+                        style = MaterialTheme.typography.labelMedium,
+                        color = MaterialTheme.colorScheme.primary
+                    )
+                    Spacer(modifier = Modifier.height(4.dp))
+                    Text(
                         text = stringResource(R.string.about_desc),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
+                    Spacer(modifier = Modifier.height(12.dp))
+                    HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.25f))
+                    Spacer(modifier = Modifier.height(12.dp))
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Icon(
+                            imageVector = Icons.Default.Person,
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.primary
+                        )
+                        Spacer(modifier = Modifier.width(8.dp))
+                        Text(
+                            text = stringResource(R.string.developed_by),
+                            style = MaterialTheme.typography.titleSmall,
+                            fontWeight = FontWeight.SemiBold
+                        )
+                    }
+                    Spacer(modifier = Modifier.height(8.dp))
+                    FilledTonalButton(
+                        onClick = {
+                            val fbIntent = Intent(
+                                Intent.ACTION_VIEW,
+                                Uri.parse("https://www.facebook.com/md.jenadin.jenat.alif")
+                            )
+                            context.startActivity(fbIntent)
+                        },
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Text(stringResource(R.string.developer_facebook))
+                        Spacer(modifier = Modifier.width(6.dp))
+                        Icon(Icons.Default.OpenInNew, contentDescription = null)
+                    }
                 }
             }
         }

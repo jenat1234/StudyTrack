@@ -3,7 +3,6 @@ package com.studytrack.app.ui.viewmodel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.studytrack.app.data.local.entity.StudySessionEntity
-import com.studytrack.app.data.local.model.ReminderWithDetails
 import com.studytrack.app.data.local.model.SubjectWithChapters
 import com.studytrack.app.data.repository.StudyRepository
 import com.studytrack.app.util.DateTimeUtils
@@ -30,11 +29,20 @@ data class DailyStudyBar(
 data class TimerState(
     val isRunning: Boolean = false,
     val isPaused: Boolean = false,
+    val isPomodoroMode: Boolean = false,
     val elapsedSeconds: Long = 0L,
+    val pomodoroTargetSeconds: Long = 25 * 60L,
     val startedAtMillis: Long? = null,
     val selectedSubjectId: Long? = null,
     val selectedChapterId: Long? = null
-)
+) {
+    val displaySeconds: Long
+        get() = if (isPomodoroMode) {
+            (pomodoroTargetSeconds - elapsedSeconds).coerceAtLeast(0L)
+        } else {
+            elapsedSeconds
+        }
+}
 
 data class StatisticsUiState(
     val period: StatsPeriod = StatsPeriod.DAILY,
@@ -81,7 +89,6 @@ class StatisticsViewModel(
             !date.isBefore(startDate) && !date.isAfter(today)
         }
 
-        // Last 7 days bar chart data (using actual recorded sessions + completed tasks)
         val bars = (6 downTo 0).map { offset ->
             val date = today.minusDays(offset.toLong())
             val dayMinutes = sessions
@@ -96,7 +103,6 @@ class StatisticsViewModel(
             DailyStudyBar(date = date, minutes = dayMinutes, completedTasks = dayTasks)
         }
 
-        // Auto-select first subject for timer if none selected
         val resolvedTimer = if (timer.selectedSubjectId == null && subjects.isNotEmpty()) {
             timer.copy(selectedSubjectId = subjects.first().subject.id)
         } else {
@@ -121,6 +127,11 @@ class StatisticsViewModel(
 
     fun setPeriod(period: StatsPeriod) {
         _period.value = period
+    }
+
+    fun setPomodoroMode(enabled: Boolean) {
+        if (_timer.value.isRunning || _timer.value.isPaused) return
+        _timer.value = _timer.value.copy(isPomodoroMode = enabled, elapsedSeconds = 0L)
     }
 
     fun selectTimerSubject(subjectId: Long?) {
@@ -200,9 +211,8 @@ class StatisticsViewModel(
         timerJob = viewModelScope.launch {
             while (_timer.value.isRunning) {
                 delay(1000L)
-                _timer.value = _timer.value.copy(
-                    elapsedSeconds = _timer.value.elapsedSeconds + 1L
-                )
+                val nextElapsed = _timer.value.elapsedSeconds + 1L
+                _timer.value = _timer.value.copy(elapsedSeconds = nextElapsed)
             }
         }
     }

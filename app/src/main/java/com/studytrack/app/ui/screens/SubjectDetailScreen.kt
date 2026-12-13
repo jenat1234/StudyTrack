@@ -317,8 +317,8 @@ fun SubjectDetailScreen(
             initialSubjectId = subjectId,
             initialChapterId = chapter.id,
             onDismiss = { reminderForChapter = null },
-            onConfirm = { subId, chapId, millis, note ->
-                remindersViewModel.addReminder(subId, chapId, millis, note)
+            onConfirm = { subId, chapId, millis, note, repeat ->
+                remindersViewModel.addReminder(subId, chapId, millis, note, repeat)
                 reminderForChapter = null
             }
         )

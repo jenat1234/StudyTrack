@@ -1,12 +1,15 @@
 package com.studytrack.app.alarm
 
 import android.Manifest
+import android.app.Notification
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.media.AudioAttributes
+import android.media.RingtoneManager
 import android.os.Build
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
@@ -16,15 +19,26 @@ import com.studytrack.app.R
 
 object NotificationHelper {
 
-    const val CHANNEL_ID = "studytrack_reminders_channel"
+    const val CHANNEL_ID = "studytrack_alarm_channel_v2"
 
     fun createNotificationChannel(context: Context) {
         val name = context.getString(R.string.notification_channel_name)
         val descriptionText = context.getString(R.string.notification_channel_desc)
         val importance = NotificationManager.IMPORTANCE_HIGH
+        val alarmSound = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_ALARM)
+            ?: RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION)
+
+        val audioAttributes = AudioAttributes.Builder()
+            .setUsage(AudioAttributes.USAGE_ALARM)
+            .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
+            .build()
+
         val channel = NotificationChannel(CHANNEL_ID, name, importance).apply {
             description = descriptionText
             enableVibration(true)
+            vibrationPattern = longArrayOf(0, 500, 300, 500)
+            setSound(alarmSound, audioAttributes)
+            setBypassDnd(true)
         }
         val notificationManager =
             context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
@@ -76,6 +90,20 @@ object NotificationHelper {
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
 
+        val snoozeIntent = Intent(context, ReminderActionReceiver::class.java).apply {
+            action = ReminderActionReceiver.ACTION_SNOOZE
+            putExtra(AlarmScheduler.EXTRA_REMINDER_ID, reminderId)
+        }
+        val snoozePendingIntent = PendingIntent.getBroadcast(
+            context,
+            notificationId + 200000,
+            snoozeIntent,
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+        )
+
+        val alarmSound = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_ALARM)
+            ?: RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION)
+
         val contentText = if (note.isNotBlank()) {
             "$chapterName • $note"
         } else {
@@ -87,8 +115,9 @@ object NotificationHelper {
             .setContentTitle(subjectName)
             .setContentText(contentText)
             .setStyle(NotificationCompat.BigTextStyle().bigText(contentText))
-            .setPriority(NotificationCompat.PRIORITY_HIGH)
-            .setCategory(NotificationCompat.CATEGORY_REMINDER)
+            .setPriority(NotificationCompat.PRIORITY_MAX)
+            .setCategory(NotificationCompat.CATEGORY_ALARM)
+            .setSound(alarmSound)
             .setAutoCancel(true)
             .setContentIntent(openPendingIntent)
             .addAction(
@@ -96,7 +125,15 @@ object NotificationHelper {
                 context.getString(R.string.notification_action_done),
                 donePendingIntent
             )
+            .addAction(
+                R.drawable.ic_notification,
+                context.getString(R.string.notification_action_snooze),
+                snoozePendingIntent
+            )
             .build()
+            .apply {
+                flags = flags or Notification.FLAG_INSISTENT
+            }
 
         try {
             NotificationManagerCompat.from(context).notify(notificationId, notification)

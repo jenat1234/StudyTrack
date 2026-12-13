@@ -4,6 +4,7 @@ import androidx.room.Entity
 import androidx.room.ForeignKey
 import androidx.room.Index
 import androidx.room.PrimaryKey
+import com.studytrack.app.data.local.model.RepeatInterval
 
 @Entity(
     tableName = "reminders",
@@ -30,6 +31,7 @@ data class ReminderEntity(
     val chapterId: Long,
     val scheduledAtMillis: Long,
     val note: String = "",
+    val repeatInterval: RepeatInterval = RepeatInterval.ONCE,
     val isEnabled: Boolean = true,
     val isCompleted: Boolean = false,
     val completedAtMillis: Long? = null,
