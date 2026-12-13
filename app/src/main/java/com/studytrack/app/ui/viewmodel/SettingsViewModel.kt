@@ -1,0 +1,69 @@
+package com.studytrack.app.ui.viewmodel
+
+import android.net.Uri
+import androidx.appcompat.app.AppCompatDelegate
+import androidx.core.os.LocaleListCompat
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.studytrack.app.alarm.AlarmScheduler
+import com.studytrack.app.data.backup.BackupManager
+import com.studytrack.app.data.preferences.AppLanguage
+import com.studytrack.app.data.preferences.ThemeMode
+import com.studytrack.app.data.preferences.UserPreferences
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.launch
+
+class SettingsViewModel(
+    private val userPreferences: UserPreferences,
+    private val backupManager: BackupManager,
+    private val alarmScheduler: AlarmScheduler
+) : ViewModel() {
+
+    val themeMode: StateFlow<ThemeMode> = userPreferences.themeMode
+    val appLanguage: StateFlow<AppLanguage> = userPreferences.appLanguage
+
+    private val _statusMessage = MutableStateFlow<String?>(null)
+    val statusMessage: StateFlow<String?> = _statusMessage.asStateFlow()
+
+    fun setThemeMode(mode: ThemeMode) {
+        userPreferences.setThemeMode(mode)
+    }
+
+    fun setAppLanguage(language: AppLanguage) {
+        userPreferences.setAppLanguage(language)
+        val locales = if (language.tag.isEmpty()) {
+            LocaleListCompat.getEmptyLocaleList()
+        } else {
+            LocaleListCompat.forLanguageTags(language.tag)
+        }
+        AppCompatDelegate.setApplicationLocales(locales)
+    }
+
+    fun canScheduleExactAlarms(): Boolean = alarmScheduler.canScheduleExactAlarms()
+
+    fun exportBackup(uri: Uri, successMsg: String, errorPrefix: (String) -> String) {
+        viewModelScope.launch {
+            val result = backupManager.exportToUri(uri)
+            _statusMessage.value = result.fold(
+                onSuccess = { successMsg },
+                onFailure = { errorPrefix(it.localizedMessage ?: "Unknown error") }
+            )
+        }
+    }
+
+    fun restoreBackup(uri: Uri, successMsg: String, errorPrefix: (String) -> String) {
+        viewModelScope.launch {
+            val result = backupManager.restoreFromUri(uri)
+            _statusMessage.value = result.fold(
+                onSuccess = { successMsg },
+                onFailure = { errorPrefix(it.localizedMessage ?: "Unknown error") }
+            )
+        }
+    }
+
+    fun clearStatusMessage() {
+        _statusMessage.value = null
+    }
+}

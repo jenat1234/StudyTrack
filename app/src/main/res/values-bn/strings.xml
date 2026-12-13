@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">StudyTrack</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">হোম</string>
+    <string name="nav_subjects">বিষয়সমূহ</string>
+    <string name="nav_reminders">রিমাইন্ডার</string>
+    <string name="nav_statistics">পরিসংখ্যান</string>
+    <string name="nav_exams">পরীক্ষা</string>
+    <string name="nav_settings">সেটিংস</string>
+
+    <!-- Common -->
+    <string name="add">যোগ করুন</string>
+    <string name="edit">সম্পাদনা</string>
+    <string name="delete">মুছুন</string>
+    <string name="save">সংরক্ষণ</string>
+    <string name="cancel">বাতিল</string>
+    <string name="confirm">নিশ্চিত করুন</string>
+    <string name="close">বন্ধ করুন</string>
+    <string name="done">সম্পন্ন</string>
+    <string name="back">ফিরে যান</string>
+    <string name="ok">ঠিক আছে</string>
+    <string name="no_data">এখনো কোনো তথ্য নেই</string>
+    <string name="required_field">এই ঘরটি পূরণ করা আবশ্যক</string>
+
+    <!-- Home Dashboard -->
+    <string name="home_greeting">স্টাডি ড্যাশবোর্ড</string>
+    <string name="overall_progress">সামগ্রিক পড়ার অগ্রগতি</string>
+    <string name="chapters_completed_summary">%2$dটি অধ্যায়ের মধ্যে %1$dটি সম্পন্ন</string>
+    <string name="todays_reminders">আজকের স্টাডি রিমাইন্ডার</string>
+    <string name="no_reminders_today">আজকের জন্য কোনো স্টাডি রিমাইন্ডার নেই।</string>
+    <string name="upcoming_tasks">আসন্ন পড়ার কাজ</string>
+    <string name="no_upcoming_tasks">কোনো আসন্ন পড়ার কাজ নেই।</string>
+    <string name="nearest_exam">নিকটতম পরীক্ষা</string>
+    <string name="no_exams_scheduled">এখনো কোনো পরীক্ষা যোগ করা হয়নি।</string>
+    <string name="quick_actions">দ্রুত অ্যাকশন</string>
+    <string name="add_subject">বিষয় যোগ</string>
+    <string name="add_chapter">অধ্যায় যোগ</string>
+    <string name="add_reminder">রিমাইন্ডার</string>
+    <string name="add_exam">পরীক্ষা যোগ</string>
+
+    <!-- Subjects & Chapters -->
+    <string name="subjects_title">বিষয়সমূহ</string>
+    <string name="no_subjects">এখনো কোনো বিষয় নেই। প্রথম বিষয় যোগ করতে + বাটনে ট্যাপ করুন।</string>
+    <string name="add_sample_subjects">নমুনা বিষয় যোগ করুন</string>
+    <string name="subject_name">বিষয়ের নাম</string>
+    <string name="subject_name_hint">যেমন: পদার্থবিজ্ঞান, উচ্চতর গণিত</string>
+    <string name="subject_color">রঙ নির্বাচন</string>
+    <string name="edit_subject">বিষয় সম্পাদনা</string>
+    <string name="delete_subject_title">বিষয় মুছে ফেলবেন?</string>
+    <string name="delete_subject_message">\"%1$s\" এবং এর সকল অধ্যায় ও রিমাইন্ডার মুছে যাবে।</string>
+
+    <string name="chapters_title">অধ্যায়সমূহ</string>
+    <string name="no_chapters">এখনো কোনো অধ্যায় যোগ করা হয়নি। অধ্যায় যোগ করতে + বাটনে ট্যাপ করুন।</string>
+    <string name="chapter_name">অধ্যায়ের নাম</string>
+    <string name="chapter_name_hint">যেমন: অধ্যায় ১: ভেক্টর</string>
+    <string name="edit_chapter">অধ্যায় সম্পাদনা</string>
+    <string name="delete_chapter_title">অধ্যায় মুছে ফেলবেন?</string>
+    <string name="delete_chapter_message">\"%1$s\" এবং এর রিমাইন্ডারগুলো মুছে যাবে।</string>
+    <string name="move_up">উপরে নিন</string>
+    <string name="move_down">নিচে নিন</string>
+    <string name="schedule_reminder">রিমাইন্ডার সেট করুন</string>
+
+    <!-- Chapter Status -->
+    <string name="status_not_started">শুরু হয়নি</string>
+    <string name="status_in_progress">চলমান</string>
+    <string name="status_completed">সম্পন্ন</string>
+    <string name="completed_label">সম্পন্ন</string>
+    <string name="in_progress_label">চলমান</string>
+    <string name="remaining_label">বাকি</string>
+
+    <!-- Reminders & Routine -->
+    <string name="reminders_title">রিমাইন্ডার ও রুটিন</string>
+    <string name="view_list">তালিকা</string>
+    <string name="view_calendar">ক্যালেন্ডার</string>
+    <string name="filter_upcoming">আসন্ন</string>
+    <string name="filter_missed">মিস হওয়া</string>
+    <string name="filter_completed">সম্পন্ন</string>
+    <string name="filter_all">সব</string>
+    <string name="no_reminders">এই তালিকায় কোনো রিমাইন্ডার পাওয়া যায়নি।</string>
+    <string name="select_subject">বিষয় নির্বাচন করুন</string>
+    <string name="select_chapter">অধ্যায় নির্বাচন করুন</string>
+    <string name="select_date">তারিখ নির্বাচন করুন</string>
+    <string name="select_time">সময় নির্বাচন করুন</string>
+    <string name="reminder_note">নোট (ঐচ্ছিক)</string>
+    <string name="reminder_note_hint">যেমন: অনুশীলনী ১-১৫ সমাধান</string>
+    <string name="edit_reminder">রিমাইন্ডার সম্পাদনা</string>
+    <string name="mark_completed">সম্পন্ন চিহ্নিত করুন</string>
+    <string name="reschedule">সময় পরিবর্তন</string>
+    <string name="enable_reminder">চালু করুন</string>
+    <string name="disable_reminder">বন্ধ করুন</string>
+    <string name="missed_badge">মিস হয়েছে</string>
+    <string name="completed_badge">সম্পন্ন</string>
+    <string name="disabled_badge">বিরতি</string>
+    <string name="error_no_subjects_for_reminder">অনুগ্রহ করে প্রথমে একটি বিষয় ও অধ্যায় যোগ করুন।</string>
+    <string name="error_past_reminder_warning">নির্বাচিত সময় অতীতে। অনুগ্রহ করে ভবিষ্যতের সময় নির্বাচন করুন।</string>
+
+    <!-- Permissions & Notifications -->
+    <string name="notification_channel_name">স্টাডি রিমাইন্ডার</string>
+    <string name="notification_channel_desc">অধ্যায়ভিত্তিক পড়ার রিমাইন্ডার নোটিফিকেশন</string>
+    <string name="notification_action_done">সম্পন্ন</string>
+    <string name="permission_notification_title">নোটিফিকেশন চালু করুন</string>
+    <string name="permission_notification_desc">অ্যাপ বন্ধ থাকলেও সময়মতো পড়ার রিমাইন্ডার পেতে নোটিফিকেশন অনুমতি দিন।</string>
+    <string name="permission_exact_alarm_title">সঠিক সময়ের অ্যালার্ম অনুমতি</string>
+    <string name="permission_exact_alarm_desc">ঠিক সময়ে রিমাইন্ডার পেতে সিস্টেম সেটিংস থেকে Exact Alarm অনুমতি দিন।</string>
+    <string name="grant_permission">অনুমতি দিন</string>
+    <string name="open_settings">সেটিংস খুলুন</string>
+
+    <!-- Statistics & Study Timer -->
+    <string name="statistics_title">পড়ার পরিসংখ্যান</string>
+    <string name="study_timer">স্টাডি টাইমার</string>
+    <string name="timer_running">পড়া চলছে…</string>
+    <string name="timer_paused">বিরতি</string>
+    <string name="timer_ready">পড়ার জন্য প্রস্তুত</string>
+    <string name="start_timer">শুরু করুন</string>
+    <string name="pause_timer">বিরতি</string>
+    <string name="resume_timer">চালিয়ে যান</string>
+    <string name="stop_save_timer">থামুন ও সংরক্ষণ</string>
+    <string name="reset_timer">রিসেট</string>
+    <string name="timer_saved_toast">পড়ার সেশন সংরক্ষিত হয়েছে (%1$d মিনিট)</string>
+    <string name="timer_too_short">সেশন সংরক্ষণ করতে অন্তত ১ মিনিট পড়ুন।</string>
+    <string name="period_daily">দৈনিক</string>
+    <string name="period_weekly">সাপ্তাহিক</string>
+    <string name="period_monthly">মাসিক</string>
+    <string name="actual_study_time">প্রকৃত পড়ার সময়</string>
+    <string name="tasks_completed_count">সম্পন্ন কাজ</string>
+    <string name="study_sessions_count">পড়ার সেশন</string>
+    <string name="minutes_short">%1$d মি.</string>
+    <string name="hours_minutes_short">%1$dঘ %2$dমি</string>
+    <string name="last_7_days_chart">পড়ার সময় (গত ৭ দিন)</string>
+    <string name="subject_progress_breakdown">বিষয়ভিত্তিক অগ্রগতি</string>
+    <string name="recent_sessions">সাম্প্রতিক পড়ার সেশন</string>
+    <string name="no_sessions_yet">এখনো কোনো পড়ার সেশন রেকর্ড করা হয়নি। উপরের টাইমার ব্যবহার করুন।</string>
+
+    <!-- Exams -->
+    <string name="exams_title">পরীক্ষার কাউন্টডাউন</string>
+    <string name="no_exams">এখনো কোনো পরীক্ষা যোগ করা হয়নি। পরীক্ষা যোগ করতে + ট্যাপ করুন।</string>
+    <string name="exam_name">পরীক্ষার নাম</string>
+    <string name="exam_name_hint">যেমন: পদার্থবিজ্ঞান মিডটার্ম, চূড়ান্ত পরীক্ষা</string>
+    <string name="exam_date">পরীক্ষার তারিখ</string>
+    <string name="exam_notes">নোট (ঐচ্ছিক)</string>
+    <string name="edit_exam">পরীক্ষা সম্পাদনা</string>
+    <string name="delete_exam_title">পরীক্ষা মুছে ফেলবেন?</string>
+    <string name="delete_exam_message">\"%1$s\" তালিকা থেকে মুছে ফেলবেন?</string>
+    <string name="days_left">%1$d দিন বাকি</string>
+    <string name="one_day_left">আগামীকাল</string>
+    <string name="exam_today">আজ পরীক্ষা!</string>
+    <string name="exam_passed">সম্পন্ন (%1$d দিন আগে)</string>
+
+    <!-- Settings -->
+    <string name="settings_title">সেটিংস</string>
+    <string name="appearance_section">থিম ও চেহারা</string>
+    <string name="theme_mode">থিম</string>
+    <string name="theme_system">সিস্টেম ডিফল্ট</string>
+    <string name="theme_light">লাইট মোড</string>
+    <string name="theme_dark">ডার্ক মোড</string>
+    <string name="language_section">ভাষা</string>
+    <string name="language_label">অ্যাপের ভাষা</string>
+    <string name="lang_system">সিস্টেম ডিফল্ট</string>
+    <string name="lang_english">English</string>
+    <string name="lang_bangla">বাংলা (Bangla)</string>
+    <string name="data_management_section">ডেটা ও ব্যাকআপ</string>
+    <string name="export_backup">ব্যাকআপ এক্সপোর্ট (JSON)</string>
+    <string name="export_backup_desc">সকল বিষয়, অধ্যায়, রিমাইন্ডার, সেশন এবং পরীক্ষা ফাইলে সংরক্ষণ করুন।</string>
+    <string name="import_backup">ব্যাকআপ থেকে রিস্টোর</string>
+    <string name="import_backup_desc">পূর্বে সংরক্ষিত StudyTrack ব্যাকআপ ফাইল থেকে ডেটা ফিরিয়ে আনুন।</string>
+    <string name="backup_success">ব্যাকআপ সফলভাবে এক্সপোর্ট হয়েছে।</string>
+    <string name="restore_success">ডেটা রিস্টোর হয়েছে এবং রিমাইন্ডার পুনরায় সেট করা হয়েছে।</string>
+    <string name="backup_error">ব্যাকআপ ব্যর্থ হয়েছে: %1$s</string>
+    <string name="permissions_section">অনুমতি ও নির্ভরযোগ্যতা</string>
+    <string name="about_section">StudyTrack সম্পর্কে</string>
+    <string name="about_desc">সম্পূর্ণ অফলাইন স্টুডেন্ট স্টাডি প্ল্যানার। আপনার সকল ডেটা ডিভাইসে নিরাপদে সংরক্ষিত থাকে।</string>
+</resources>

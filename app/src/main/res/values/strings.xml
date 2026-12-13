@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">StudyTrack</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">Home</string>
+    <string name="nav_subjects">Subjects</string>
+    <string name="nav_reminders">Reminders</string>
+    <string name="nav_statistics">Statistics</string>
+    <string name="nav_exams">Exams</string>
+    <string name="nav_settings">Settings</string>
+
+    <!-- Common -->
+    <string name="add">Add</string>
+    <string name="edit">Edit</string>
+    <string name="delete">Delete</string>
+    <string name="save">Save</string>
+    <string name="cancel">Cancel</string>
+    <string name="confirm">Confirm</string>
+    <string name="close">Close</string>
+    <string name="done">Done</string>
+    <string name="back">Back</string>
+    <string name="ok">OK</string>
+    <string name="no_data">No data yet</string>
+    <string name="required_field">This field is required</string>
+
+    <!-- Home Dashboard -->
+    <string name="home_greeting">Study Dashboard</string>
+    <string name="overall_progress">Overall Study Progress</string>
+    <string name="chapters_completed_summary">%1$d of %2$d chapters completed</string>
+    <string name="todays_reminders">Today\'s Study Reminders</string>
+    <string name="no_reminders_today">No study reminders scheduled for today.</string>
+    <string name="upcoming_tasks">Upcoming Study Tasks</string>
+    <string name="no_upcoming_tasks">No upcoming study tasks.</string>
+    <string name="nearest_exam">Nearest Upcoming Exam</string>
+    <string name="no_exams_scheduled">No upcoming exams added yet.</string>
+    <string name="quick_actions">Quick Actions</string>
+    <string name="add_subject">Add Subject</string>
+    <string name="add_chapter">Add Chapter</string>
+    <string name="add_reminder">Add Reminder</string>
+    <string name="add_exam">Add Exam</string>
+
+    <!-- Subjects & Chapters -->
+    <string name="subjects_title">Subjects</string>
+    <string name="no_subjects">No subjects yet. Tap + to add your first subject.</string>
+    <string name="add_sample_subjects">Add Starter Subjects</string>
+    <string name="subject_name">Subject Name</string>
+    <string name="subject_name_hint">e.g. Physics, Higher Mathematics</string>
+    <string name="subject_color">Accent Color</string>
+    <string name="edit_subject">Edit Subject</string>
+    <string name="delete_subject_title">Delete Subject?</string>
+    <string name="delete_subject_message">This will delete \"%1$s\" and all its chapters and reminders.</string>
+
+    <string name="chapters_title">Chapters</string>
+    <string name="no_chapters">No chapters added yet. Tap + to add a chapter.</string>
+    <string name="chapter_name">Chapter Name</string>
+    <string name="chapter_name_hint">e.g. Chapter 1: Vectors</string>
+    <string name="edit_chapter">Edit Chapter</string>
+    <string name="delete_chapter_title">Delete Chapter?</string>
+    <string name="delete_chapter_message">This will delete \"%1$s\" and its scheduled reminders.</string>
+    <string name="move_up">Move Up</string>
+    <string name="move_down">Move Down</string>
+    <string name="schedule_reminder">Schedule Reminder</string>
+
+    <!-- Chapter Status -->
+    <string name="status_not_started">Not Started</string>
+    <string name="status_in_progress">In Progress</string>
+    <string name="status_completed">Completed</string>
+    <string name="completed_label">Completed</string>
+    <string name="in_progress_label">In Progress</string>
+    <string name="remaining_label">Remaining</string>
+
+    <!-- Reminders & Routine -->
+    <string name="reminders_title">Reminders &amp; Routine</string>
+    <string name="view_list">List</string>
+    <string name="view_calendar">Calendar</string>
+    <string name="filter_upcoming">Upcoming</string>
+    <string name="filter_missed">Missed</string>
+    <string name="filter_completed">Completed</string>
+    <string name="filter_all">All</string>
+    <string name="no_reminders">No reminders found in this view.</string>
+    <string name="select_subject">Select Subject</string>
+    <string name="select_chapter">Select Chapter</string>
+    <string name="select_date">Select Date</string>
+    <string name="select_time">Select Time</string>
+    <string name="reminder_note">Note (Optional)</string>
+    <string name="reminder_note_hint">e.g. Solve practice problems 1-15</string>
+    <string name="edit_reminder">Edit Reminder</string>
+    <string name="mark_completed">Mark Completed</string>
+    <string name="reschedule">Reschedule</string>
+    <string name="enable_reminder">Enable</string>
+    <string name="disable_reminder">Disable</string>
+    <string name="missed_badge">Missed</string>
+    <string name="completed_badge">Done</string>
+    <string name="disabled_badge">Paused</string>
+    <string name="error_no_subjects_for_reminder">Please add a subject and chapter first.</string>
+    <string name="error_past_reminder_warning">Selected time is in the past. Please choose a future time.</string>
+
+    <!-- Permissions & Notifications -->
+    <string name="notification_channel_name">Study Reminders</string>
+    <string name="notification_channel_desc">Chapter-based study reminder notifications</string>
+    <string name="notification_action_done">Mark Done</string>
+    <string name="permission_notification_title">Enable Notifications</string>
+    <string name="permission_notification_desc">Allow notifications so StudyTrack can alert you for scheduled chapter reminders even when closed.</string>
+    <string name="permission_exact_alarm_title">Allow Exact Alarms</string>
+    <string name="permission_exact_alarm_desc">Grant exact alarm access in system settings for on-time study reminders.</string>
+    <string name="grant_permission">Allow</string>
+    <string name="open_settings">Open Settings</string>
+
+    <!-- Statistics & Study Timer -->
+    <string name="statistics_title">Study Statistics</string>
+    <string name="study_timer">Study Timer</string>
+    <string name="timer_running">Studying…</string>
+    <string name="timer_paused">Paused</string>
+    <string name="timer_ready">Ready to study</string>
+    <string name="start_timer">Start</string>
+    <string name="pause_timer">Pause</string>
+    <string name="resume_timer">Resume</string>
+    <string name="stop_save_timer">Stop &amp; Save</string>
+    <string name="reset_timer">Reset</string>
+    <string name="timer_saved_toast">Study session saved (%1$d min)</string>
+    <string name="timer_too_short">Study for at least 1 minute to save a session.</string>
+    <string name="period_daily">Daily</string>
+    <string name="period_weekly">Weekly</string>
+    <string name="period_monthly">Monthly</string>
+    <string name="actual_study_time">Actual Study Time</string>
+    <string name="tasks_completed_count">Tasks Completed</string>
+    <string name="study_sessions_count">Study Sessions</string>
+    <string name="minutes_short">%1$d min</string>
+    <string name="hours_minutes_short">%1$dh %2$dm</string>
+    <string name="last_7_days_chart">Study Minutes (Last 7 Days)</string>
+    <string name="subject_progress_breakdown">Subject Progress</string>
+    <string name="recent_sessions">Recent Study Sessions</string>
+    <string name="no_sessions_yet">No recorded study sessions yet. Use the timer above to log actual study time.</string>
+
+    <!-- Exams -->
+    <string name="exams_title">Exam Countdown</string>
+    <string name="no_exams">No exams added yet. Tap + to track an upcoming exam.</string>
+    <string name="exam_name">Exam Name</string>
+    <string name="exam_name_hint">e.g. Physics Midterm, Final Exam</string>
+    <string name="exam_date">Exam Date</string>
+    <string name="exam_notes">Notes (Optional)</string>
+    <string name="edit_exam">Edit Exam</string>
+    <string name="delete_exam_title">Delete Exam?</string>
+    <string name="delete_exam_message">Remove \"%1$s\" from your exam countdown?</string>
+    <string name="days_left">%1$d days left</string>
+    <string name="one_day_left">Tomorrow</string>
+    <string name="exam_today">Today!</string>
+    <string name="exam_passed">Passed (%1$d days ago)</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="appearance_section">Appearance</string>
+    <string name="theme_mode">Theme</string>
+    <string name="theme_system">System Default</string>
+    <string name="theme_light">Light Mode</string>
+    <string name="theme_dark">Dark Mode</string>
+    <string name="language_section">Language</string>
+    <string name="language_label">App Language</string>
+    <string name="lang_system">System Default</string>
+    <string name="lang_english">English</string>
+    <string name="lang_bangla">বাংলা (Bangla)</string>
+    <string name="data_management_section">Data &amp; Backup</string>
+    <string name="export_backup">Export Backup (JSON)</string>
+    <string name="export_backup_desc">Save all subjects, chapters, reminders, sessions, and exams to a file.</string>
+    <string name="import_backup">Restore from Backup</string>
+    <string name="import_backup_desc">Replace current data with a previously exported StudyTrack backup.</string>
+    <string name="backup_success">Backup exported successfully.</string>
+    <string name="restore_success">Data restored and reminders rescheduled.</string>
+    <string name="backup_error">Backup operation failed: %1$s</string>
+    <string name="permissions_section">Permissions &amp; Reliability</string>
+    <string name="about_section">About StudyTrack</string>
+    <string name="about_desc">Offline-first student study planner. All data is stored locally on your device.</string>
+</resources>
