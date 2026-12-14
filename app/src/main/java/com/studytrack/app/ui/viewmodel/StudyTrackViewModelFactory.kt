@@ -22,7 +22,7 @@ class StudyTrackViewModelFactory(
             modelClass.isAssignableFrom(ExamsViewModel::class.java) ->
                 ExamsViewModel(app.repository) as T
             modelClass.isAssignableFrom(SettingsViewModel::class.java) ->
-                SettingsViewModel(app.userPreferences, app.backupManager, app.alarmScheduler) as T
+                SettingsViewModel(app.userPreferences, app.backupManager, app.alarmScheduler, app.repository) as T
             else -> throw IllegalArgumentException("Unknown ViewModel class: ${modelClass.name}")
         }
     }

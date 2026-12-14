@@ -53,9 +53,17 @@ class UserPreferences(context: Context) {
         _dailyGoalMinutes.value = safe
     }
 
+    fun isHscScienceSeededV120(): Boolean =
+        prefs.getBoolean(KEY_HSC_SCIENCE_SEEDED_V120, false)
+
+    fun setHscScienceSeededV120(seeded: Boolean) {
+        prefs.edit().putBoolean(KEY_HSC_SCIENCE_SEEDED_V120, seeded).apply()
+    }
+
     companion object {
         private const val KEY_THEME_MODE = "theme_mode"
         private const val KEY_APP_LANGUAGE = "app_language"
         private const val KEY_DAILY_GOAL_MINUTES = "daily_goal_minutes"
+        private const val KEY_HSC_SCIENCE_SEEDED_V120 = "hsc_science_seeded_v120"
     }
 }

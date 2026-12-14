@@ -6,10 +6,13 @@ import com.studytrack.app.data.local.entity.ChapterEntity
 import com.studytrack.app.data.local.entity.SubjectEntity
 import com.studytrack.app.data.local.model.ChapterStatus
 import com.studytrack.app.data.local.model.SubjectWithChapters
+import com.studytrack.app.data.repository.SeedResult
 import com.studytrack.app.data.repository.StudyRepository
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
@@ -23,6 +26,9 @@ class SubjectsViewModel(
             started = SharingStarted.WhileSubscribed(5000),
             initialValue = emptyList()
         )
+
+    private val _seedResult = MutableStateFlow<SeedResult?>(null)
+    val seedResult: StateFlow<SeedResult?> = _seedResult.asStateFlow()
 
     fun observeSubject(subjectId: Long): Flow<SubjectWithChapters?> =
         repository.observeSubjectWithChapters(subjectId)
@@ -48,9 +54,17 @@ class SubjectsViewModel(
     }
 
     fun addStarterSubjects() {
+        loadHscScienceCurriculum()
+    }
+
+    fun loadHscScienceCurriculum() {
         viewModelScope.launch {
-            repository.addStarterSubjects()
+            _seedResult.value = repository.seedHscScienceCurriculum()
         }
+    }
+
+    fun clearSeedResult() {
+        _seedResult.value = null
     }
 
     fun addChapter(subjectId: Long, name: String) {

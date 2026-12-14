@@ -20,6 +20,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Edit
+import androidx.compose.material.icons.filled.LibraryAdd
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.FloatingActionButton
@@ -27,10 +28,13 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -39,6 +43,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -58,10 +63,25 @@ fun SubjectsScreen(
     onSubjectClick: (Long) -> Unit
 ) {
     val subjects by subjectsViewModel.subjects.collectAsStateWithLifecycle()
+    val seedResult by subjectsViewModel.seedResult.collectAsStateWithLifecycle()
+    val context = LocalContext.current
+    val snackbarHostState = remember { SnackbarHostState() }
 
     var showAddDialog by remember { mutableStateOf(false) }
     var editingSubject by remember { mutableStateOf<SubjectEntity?>(null) }
     var deletingSubject by remember { mutableStateOf<SubjectEntity?>(null) }
+
+    LaunchedEffect(seedResult) {
+        seedResult?.let { result ->
+            val msg = if (result.addedSubjects == 0 && result.addedChapters == 0) {
+                context.getString(R.string.hsc_science_up_to_date)
+            } else {
+                context.getString(R.string.hsc_science_added, result.addedSubjects, result.addedChapters)
+            }
+            snackbarHostState.showSnackbar(msg)
+            subjectsViewModel.clearSeedResult()
+        }
+    }
 
     Scaffold(
         topBar = {
@@ -72,11 +92,20 @@ fun SubjectsScreen(
                         fontWeight = FontWeight.Bold
                     )
                 },
+                actions = {
+                    IconButton(onClick = { subjectsViewModel.loadHscScienceCurriculum() }) {
+                        Icon(
+                            imageVector = Icons.Default.LibraryAdd,
+                            contentDescription = stringResource(R.string.load_hsc_science)
+                        )
+                    }
+                },
                 colors = TopAppBarDefaults.topAppBarColors(
                     containerColor = MaterialTheme.colorScheme.background
                 )
             )
         },
+        snackbarHost = { SnackbarHost(snackbarHostState) },
         floatingActionButton = {
             FloatingActionButton(
                 onClick = { showAddDialog = true },
@@ -104,8 +133,8 @@ fun SubjectsScreen(
                         style = MaterialTheme.typography.bodyLarge,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
-                    FilledTonalButton(onClick = { subjectsViewModel.addStarterSubjects() }) {
-                        Text(stringResource(R.string.add_sample_subjects))
+                    FilledTonalButton(onClick = { subjectsViewModel.loadHscScienceCurriculum() }) {
+                        Text(stringResource(R.string.load_hsc_science))
                     }
                 }
             }

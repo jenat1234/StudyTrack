@@ -15,6 +15,9 @@ interface ChapterDao {
     @Query("SELECT * FROM chapters WHERE subjectId = :subjectId ORDER BY sortOrder ASC, id ASC")
     fun observeChaptersForSubject(subjectId: Long): Flow<List<ChapterEntity>>
 
+    @Query("SELECT * FROM chapters WHERE subjectId = :subjectId ORDER BY sortOrder ASC, id ASC")
+    suspend fun getChaptersForSubject(subjectId: Long): List<ChapterEntity>
+
     @Query("SELECT * FROM chapters ORDER BY subjectId ASC, sortOrder ASC, id ASC")
     suspend fun getAllChapters(): List<ChapterEntity>
 

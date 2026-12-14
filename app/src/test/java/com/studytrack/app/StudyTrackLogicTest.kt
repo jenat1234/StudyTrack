@@ -1,11 +1,14 @@
 package com.studytrack.app
 
+import com.studytrack.app.data.curriculum.HscScienceCurriculum
+import com.studytrack.app.data.curriculum.HscScienceCurriculum.matchesSubjectName
 import com.studytrack.app.data.local.entity.ChapterEntity
 import com.studytrack.app.data.local.entity.SubjectEntity
 import com.studytrack.app.data.local.model.ChapterStatus
 import com.studytrack.app.data.local.model.SubjectWithChapters
 import com.studytrack.app.util.DateTimeUtils
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.time.LocalDate
 import java.time.LocalTime
@@ -59,5 +62,20 @@ class StudyTrackLogicTest {
 
         assertEquals(date, roundTrip.toLocalDate())
         assertEquals(time, roundTrip.toLocalTime())
+    }
+
+    @Test
+    fun hscScienceCurriculum_containsAllSubjectsAndChapters() {
+        val subjects = HscScienceCurriculum.subjects
+        assertEquals(9, subjects.size)
+        assertTrue(subjects.all { it.chapters.isNotEmpty() })
+
+        val higherMath = subjects.first { it.name == "Higher Mathematics" }
+        assertTrue(higherMath.matchesSubjectName("higher mathematics"))
+        assertTrue(higherMath.matchesSubjectName("Higher Math"))
+
+        val ict = subjects.first { it.name == "ICT" }
+        assertTrue(ict.matchesSubjectName("ict"))
+        assertTrue(ict.matchesSubjectName("Information and Communication Technology"))
     }
 }

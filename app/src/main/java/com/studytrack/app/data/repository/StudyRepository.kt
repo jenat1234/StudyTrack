@@ -2,6 +2,8 @@ package com.studytrack.app.data.repository
 
 import androidx.room.withTransaction
 import com.studytrack.app.alarm.AlarmScheduler
+import com.studytrack.app.data.curriculum.HscScienceCurriculum
+import com.studytrack.app.data.curriculum.HscScienceCurriculum.matchesSubjectName
 import com.studytrack.app.data.local.StudyTrackDatabase
 import com.studytrack.app.data.local.entity.ChapterEntity
 import com.studytrack.app.data.local.entity.ExamEntity
@@ -13,6 +15,11 @@ import com.studytrack.app.data.local.model.ReminderWithDetails
 import com.studytrack.app.data.local.model.RepeatInterval
 import com.studytrack.app.data.local.model.SubjectWithChapters
 import kotlinx.coroutines.flow.Flow
+
+data class SeedResult(
+    val addedSubjects: Int,
+    val addedChapters: Int
+)
 
 class StudyRepository(
     private val database: StudyTrackDatabase,
@@ -46,18 +53,52 @@ class StudyRepository(
     }
 
     suspend fun addStarterSubjects() {
-        val existing = subjectDao.getAllSubjects()
-        if (existing.isNotEmpty()) return
-        val starters = listOf(
-            "Physics" to 0xFF1565C0L,
-            "Chemistry" to 0xFF00838FL,
-            "Biology" to 0xFF2E7D32L,
-            "Higher Mathematics" to 0xFF5E35B1L,
-            "English" to 0xFFD84315L
-        )
-        starters.forEach { (name, color) ->
-            subjectDao.insert(SubjectEntity(name = name, colorHex = color))
+        seedHscScienceCurriculum()
+    }
+
+    suspend fun seedHscScienceCurriculum(): SeedResult {
+        var addedSubjects = 0
+        var addedChapters = 0
+
+        database.withTransaction {
+            val existingSubjects = subjectDao.getAllSubjects()
+
+            HscScienceCurriculum.subjects.forEach { spec ->
+                val matched = existingSubjects.firstOrNull { spec.matchesSubjectName(it.name) }
+                val subjectId = if (matched != null) {
+                    matched.id
+                } else {
+                    addedSubjects++
+                    subjectDao.insert(SubjectEntity(name = spec.name, colorHex = spec.colorHex))
+                }
+
+                val existingChapters = chapterDao.getChaptersForSubject(subjectId)
+                val existingChapterNames = existingChapters
+                    .map { it.name.trim().lowercase() }
+                    .toSet()
+
+                var nextOrder = chapterDao.getNextSortOrder(subjectId)
+                val chaptersToInsert = spec.chapters
+                    .filter { chapterName ->
+                        chapterName.trim().lowercase() !in existingChapterNames
+                    }
+                    .map { chapterName ->
+                        ChapterEntity(
+                            subjectId = subjectId,
+                            name = chapterName,
+                            status = ChapterStatus.NOT_STARTED,
+                            sortOrder = nextOrder++
+                        )
+                    }
+
+                if (chaptersToInsert.isNotEmpty()) {
+                    chapterDao.insertAll(chaptersToInsert)
+                    addedChapters += chaptersToInsert.size
+                }
+            }
         }
+
+        return SeedResult(addedSubjects = addedSubjects, addedChapters = addedChapters)
     }
 
     // Chapters

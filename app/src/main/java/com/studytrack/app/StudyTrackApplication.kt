@@ -8,6 +8,10 @@ import com.studytrack.app.data.local.StudyTrackDatabase
 import com.studytrack.app.data.preferences.UserPreferences
 import com.studytrack.app.data.repository.StudyRepository
 import com.studytrack.app.worker.ReminderReconcileWorker
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.launch
 
 class StudyTrackApplication : Application() {
 
@@ -22,6 +26,8 @@ class StudyTrackApplication : Application() {
     lateinit var backupManager: BackupManager
         private set
 
+    private val appScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+
     override fun onCreate() {
         super.onCreate()
         database = StudyTrackDatabase.getInstance(this)
@@ -32,5 +38,14 @@ class StudyTrackApplication : Application() {
 
         NotificationHelper.createNotificationChannel(this)
         ReminderReconcileWorker.schedulePeriodic(this)
+
+        if (!userPreferences.isHscScienceSeededV120()) {
+            appScope.launch {
+                runCatching {
+                    repository.seedHscScienceCurriculum()
+                    userPreferences.setHscScienceSeededV120(true)
+                }
+            }
+        }
     }
 }

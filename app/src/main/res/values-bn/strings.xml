@@ -188,5 +188,10 @@
     <string name="about_desc">সম্পূর্ণ অফলাইন স্টুডেন্ট স্টাডি প্ল্যানার। আপনার সকল ডেটা ডিভাইসে নিরাপদে সংরক্ষিত থাকে।</string>
     <string name="developed_by">ডেভেলপার: Md. Jenadin Jenat Alif</string>
     <string name="developer_facebook">Facebook প্রোফাইল</string>
-    <string name="app_version">সংস্করণ ১.১.০</string>
+    <string name="app_version">সংস্করণ ১.২.০</string>
+    <string name="hsc_curriculum_section">এইচএসসি বিজ্ঞান সিলেবাস</string>
+    <string name="hsc_curriculum_desc">আপনার আগের অগ্রগতি না মুছেই এইচএসসি বিজ্ঞানের সব বিষয় (পদার্থ, রসায়ন, জীববিজ্ঞান, উচ্চতর গণিত, আইসিটি, বাংলা, ইংরেজি) ও অধ্যায় যোগ করুন।</string>
+    <string name="load_hsc_science">এইচএসসি বিজ্ঞান বিষয় ও অধ্যায় যোগ করুন</string>
+    <string name="hsc_science_added">%1$dটি নতুন বিষয় ও %2$dটি অধ্যায় যোগ করা হয়েছে।</string>
+    <string name="hsc_science_up_to_date">এইচএসসি বিজ্ঞানের সব বিষয় ও অধ্যায় আগেই যোগ করা আছে।</string>
 </resources>

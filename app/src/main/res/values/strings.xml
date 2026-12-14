@@ -188,5 +188,10 @@
     <string name="about_desc">Offline-first student study planner. All data is stored locally on your device.</string>
     <string name="developed_by">Developed by Md. Jenadin Jenat Alif</string>
     <string name="developer_facebook">Facebook Profile</string>
-    <string name="app_version">Version 1.1.0</string>
+    <string name="app_version">Version 1.2.0</string>
+    <string name="hsc_curriculum_section">HSC Science Curriculum</string>
+    <string name="hsc_curriculum_desc">Add all Bangladesh HSC Science subjects (Physics, Chemistry, Biology, Higher Math, ICT, Bangla, English) with chapters without removing your existing progress.</string>
+    <string name="load_hsc_science">Add HSC Science Subjects &amp; Chapters</string>
+    <string name="hsc_science_added">Added %1$d subjects and %2$d chapters.</string>
+    <string name="hsc_science_up_to_date">All HSC Science subjects and chapters are already added.</string>
 </resources>

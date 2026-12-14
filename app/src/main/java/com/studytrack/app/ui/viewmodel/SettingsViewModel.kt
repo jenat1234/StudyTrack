@@ -10,6 +10,7 @@ import com.studytrack.app.data.backup.BackupManager
 import com.studytrack.app.data.preferences.AppLanguage
 import com.studytrack.app.data.preferences.ThemeMode
 import com.studytrack.app.data.preferences.UserPreferences
+import com.studytrack.app.data.repository.StudyRepository
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -18,7 +19,8 @@ import kotlinx.coroutines.launch
 class SettingsViewModel(
     private val userPreferences: UserPreferences,
     private val backupManager: BackupManager,
-    private val alarmScheduler: AlarmScheduler
+    private val alarmScheduler: AlarmScheduler,
+    private val repository: StudyRepository
 ) : ViewModel() {
 
     val themeMode: StateFlow<ThemeMode> = userPreferences.themeMode
@@ -47,6 +49,18 @@ class SettingsViewModel(
     }
 
     fun canScheduleExactAlarms(): Boolean = alarmScheduler.canScheduleExactAlarms()
+
+    fun loadHscScienceCurriculum(addedMsg: (Int, Int) -> String, upToDateMsg: String) {
+        viewModelScope.launch {
+            val result = repository.seedHscScienceCurriculum()
+            userPreferences.setHscScienceSeededV120(true)
+            _statusMessage.value = if (result.addedSubjects == 0 && result.addedChapters == 0) {
+                upToDateMsg
+            } else {
+                addedMsg(result.addedSubjects, result.addedChapters)
+            }
+        }
+    }
 
     fun exportBackup(uri: Uri, successMsg: String, errorPrefix: (String) -> String) {
         viewModelScope.launch {

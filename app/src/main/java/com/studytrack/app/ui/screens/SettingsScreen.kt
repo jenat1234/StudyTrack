@@ -160,6 +160,36 @@ fun SettingsScreen(
                 }
             }
 
+            // HSC Science Curriculum Section
+            item {
+                StudyTrackCard {
+                    Text(
+                        text = stringResource(R.string.hsc_curriculum_section),
+                        style = MaterialTheme.typography.titleMedium
+                    )
+                    Spacer(modifier = Modifier.height(6.dp))
+                    Text(
+                        text = stringResource(R.string.hsc_curriculum_desc),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    Spacer(modifier = Modifier.height(10.dp))
+                    FilledTonalButton(
+                        onClick = {
+                            settingsViewModel.loadHscScienceCurriculum(
+                                addedMsg = { subjects, chapters ->
+                                    context.getString(R.string.hsc_science_added, subjects, chapters)
+                                },
+                                upToDateMsg = context.getString(R.string.hsc_science_up_to_date)
+                            )
+                        },
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Text(stringResource(R.string.load_hsc_science))
+                    }
+                }
+            }
+
             // Theme Section
             item {
                 StudyTrackCard {
