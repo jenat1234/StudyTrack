@@ -99,6 +99,10 @@ class BackupManager(
                             put("name", e.name)
                             put("examDateEpochDay", e.examDateEpochDay)
                             put("notes", e.notes)
+                            put("alarmEnabled", e.alarmEnabled)
+                            put("alarmHour", e.alarmHour)
+                            put("alarmMinute", e.alarmMinute)
+                            put("alarmDaysBefore", e.alarmDaysBefore)
                             put("createdAtMillis", e.createdAtMillis)
                         })
                     }
@@ -233,6 +237,10 @@ class BackupManager(
                     name = o.getString("name"),
                     examDateEpochDay = o.getLong("examDateEpochDay"),
                     notes = o.optString("notes", ""),
+                    alarmEnabled = o.optBoolean("alarmEnabled", false),
+                    alarmHour = o.optInt("alarmHour", 8),
+                    alarmMinute = o.optInt("alarmMinute", 0),
+                    alarmDaysBefore = o.optInt("alarmDaysBefore", 0),
                     createdAtMillis = o.optLong("createdAtMillis", System.currentTimeMillis())
                 )
             )

@@ -18,8 +18,11 @@ class BootReceiver : BroadcastReceiver() {
         CoroutineScope(Dispatchers.IO).launch {
             try {
                 val db = StudyTrackDatabase.getInstance(context)
+                val scheduler = AlarmScheduler(context)
                 val futureReminders = db.reminderDao().getFutureEnabledReminders(System.currentTimeMillis())
-                AlarmScheduler(context).scheduleAll(futureReminders)
+                scheduler.scheduleAll(futureReminders)
+                val allExams = db.examDao().getAllExams()
+                scheduler.scheduleAllExamAlarms(allExams)
             } finally {
                 pendingResult.finish()
             }

@@ -26,7 +26,7 @@ import com.studytrack.app.data.local.entity.SubjectEntity
         StudySessionEntity::class,
         ExamEntity::class
     ],
-    version = 2,
+    version = 3,
     exportSchema = true
 )
 @TypeConverters(Converters::class)
@@ -49,6 +49,15 @@ abstract class StudyTrackDatabase : RoomDatabase() {
             }
         }
 
+        val MIGRATION_2_3 = object : Migration(2, 3) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("ALTER TABLE exams ADD COLUMN alarmEnabled INTEGER NOT NULL DEFAULT 0")
+                db.execSQL("ALTER TABLE exams ADD COLUMN alarmHour INTEGER NOT NULL DEFAULT 8")
+                db.execSQL("ALTER TABLE exams ADD COLUMN alarmMinute INTEGER NOT NULL DEFAULT 0")
+                db.execSQL("ALTER TABLE exams ADD COLUMN alarmDaysBefore INTEGER NOT NULL DEFAULT 0")
+            }
+        }
+
         fun getInstance(context: Context): StudyTrackDatabase {
             return INSTANCE ?: synchronized(this) {
                 val instance = Room.databaseBuilder(
@@ -56,7 +65,7 @@ abstract class StudyTrackDatabase : RoomDatabase() {
                     StudyTrackDatabase::class.java,
                     "studytrack_database"
                 )
-                    .addMigrations(MIGRATION_1_2)
+                    .addMigrations(MIGRATION_1_2, MIGRATION_2_3)
                     .build()
                 INSTANCE = instance
                 instance

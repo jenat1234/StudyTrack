@@ -142,6 +142,63 @@ object NotificationHelper {
         }
     }
 
+
+    fun showExamAlarmNotification(
+        context: Context,
+        examId: Long,
+        examName: String,
+        examDateText: String,
+        daysBefore: Int,
+        notes: String
+    ) {
+        if (!hasNotificationPermission(context)) return
+
+        createNotificationChannel(context)
+
+        val openAppIntent = Intent(context, MainActivity::class.java).apply {
+            flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
+            putExtra(AlarmScheduler.EXTRA_EXAM_ID, examId)
+        }
+        val notificationId = 500_000 + (examId and 0x3FFFFFL).toInt()
+        val openPendingIntent = PendingIntent.getActivity(
+            context,
+            notificationId,
+            openAppIntent,
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+        )
+
+        val alarmSound = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_ALARM)
+            ?: RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION)
+
+        val whenText = when (daysBefore) {
+            0 -> context.getString(R.string.exam_alarm_notif_today, examDateText)
+            1 -> context.getString(R.string.exam_alarm_notif_tomorrow, examDateText)
+            else -> context.getString(R.string.exam_alarm_notif_days_left, daysBefore, examDateText)
+        }
+        val bodyText = if (notes.isNotBlank()) "$whenText • $notes" else whenText
+
+        val notification = NotificationCompat.Builder(context, CHANNEL_ID)
+            .setSmallIcon(R.drawable.ic_notification)
+            .setContentTitle(context.getString(R.string.exam_alarm_notif_title, examName))
+            .setContentText(bodyText)
+            .setStyle(NotificationCompat.BigTextStyle().bigText(bodyText))
+            .setPriority(NotificationCompat.PRIORITY_MAX)
+            .setCategory(NotificationCompat.CATEGORY_ALARM)
+            .setSound(alarmSound)
+            .setAutoCancel(true)
+            .setContentIntent(openPendingIntent)
+            .build()
+            .apply {
+                flags = flags or Notification.FLAG_INSISTENT
+            }
+
+        try {
+            NotificationManagerCompat.from(context).notify(notificationId, notification)
+        } catch (_: SecurityException) {
+            // Permission revoked concurrently
+        }
+    }
+
     fun cancelNotification(context: Context, reminderId: Long) {
         val notificationId = (reminderId and 0x7FFFFFFFL).toInt()
         NotificationManagerCompat.from(context).cancel(notificationId)

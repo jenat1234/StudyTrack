@@ -17,6 +17,9 @@ interface ExamDao {
     @Query("SELECT * FROM exams ORDER BY examDateEpochDay ASC, id ASC")
     suspend fun getAllExams(): List<ExamEntity>
 
+    @Query("SELECT * FROM exams WHERE id = :id LIMIT 1")
+    suspend fun getExamById(id: Long): ExamEntity?
+
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insert(exam: ExamEntity): Long
 

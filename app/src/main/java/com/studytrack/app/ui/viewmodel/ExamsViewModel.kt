@@ -50,21 +50,50 @@ class ExamsViewModel(
             initialValue = ExamsUiState()
         )
 
-    fun addExam(name: String, examDateEpochDay: Long, notes: String) {
+    fun addExam(
+        name: String,
+        examDateEpochDay: Long,
+        notes: String,
+        alarmEnabled: Boolean = false,
+        alarmHour: Int = 8,
+        alarmMinute: Int = 0,
+        alarmDaysBefore: Int = 0
+    ) {
         if (name.isBlank()) return
         viewModelScope.launch {
-            repository.addExam(name, examDateEpochDay, notes)
+            repository.addExam(
+                name = name,
+                examDateEpochDay = examDateEpochDay,
+                notes = notes,
+                alarmEnabled = alarmEnabled,
+                alarmHour = alarmHour,
+                alarmMinute = alarmMinute,
+                alarmDaysBefore = alarmDaysBefore
+            )
         }
     }
 
-    fun updateExam(exam: ExamEntity, newName: String, newDateEpochDay: Long, newNotes: String) {
+    fun updateExam(
+        exam: ExamEntity,
+        newName: String,
+        newDateEpochDay: Long,
+        newNotes: String,
+        alarmEnabled: Boolean = false,
+        alarmHour: Int = 8,
+        alarmMinute: Int = 0,
+        alarmDaysBefore: Int = 0
+    ) {
         if (newName.isBlank()) return
         viewModelScope.launch {
             repository.updateExam(
                 exam.copy(
                     name = newName,
                     examDateEpochDay = newDateEpochDay,
-                    notes = newNotes
+                    notes = newNotes,
+                    alarmEnabled = alarmEnabled,
+                    alarmHour = alarmHour,
+                    alarmMinute = alarmMinute,
+                    alarmDaysBefore = alarmDaysBefore
                 )
             )
         }

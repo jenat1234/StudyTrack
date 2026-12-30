@@ -188,10 +188,25 @@
     <string name="about_desc">Offline-first student study planner. All data is stored locally on your device.</string>
     <string name="developed_by">Developed by Md. Jenadin Jenat Alif</string>
     <string name="developer_facebook">Facebook Profile</string>
-    <string name="app_version">Version 1.2.0</string>
+    <string name="app_version">Version 1.4.0</string>
     <string name="hsc_curriculum_section">HSC Science Curriculum</string>
     <string name="hsc_curriculum_desc">Add all Bangladesh HSC Science subjects (Physics, Chemistry, Biology, Higher Math, ICT, Bangla, English) with chapters without removing your existing progress.</string>
     <string name="load_hsc_science">Add HSC Science Subjects &amp; Chapters</string>
     <string name="hsc_science_added">Added %1$d subjects and %2$d chapters.</string>
     <string name="hsc_science_up_to_date">All HSC Science subjects and chapters are already added.</string>
+    <string name="exam_alarm_toggle">Exam Alarm</string>
+    <string name="exam_alarm_time">Alarm Time</string>
+    <string name="exam_alarm_day_of">Exam Day</string>
+    <string name="exam_alarm_1_day_before">1 day before</string>
+    <string name="exam_alarm_2_days_before">2 days before</string>
+    <string name="exam_alarm_3_days_before">3 days before</string>
+    <string name="exam_alarm_7_days_before">1 week before</string>
+    <string name="exam_alarm_preview">Alarm rings: %1$s • %2$s</string>
+    <string name="exam_alarm_on_day_short">Alarm %1$s</string>
+    <string name="exam_alarm_1d_before_short">Alarm %1$s (1d before)</string>
+    <string name="exam_alarm_nd_before_short">Alarm %1$s (%2$dd before)</string>
+    <string name="exam_alarm_notif_title">Exam Alarm: %1$s</string>
+    <string name="exam_alarm_notif_today">Your exam is today (%1$s). Best of luck!</string>
+    <string name="exam_alarm_notif_tomorrow">Your exam is tomorrow (%1$s). Time to revise!</string>
+    <string name="exam_alarm_notif_days_left">%1$d days left until exam (%2$s).</string>
 </resources>

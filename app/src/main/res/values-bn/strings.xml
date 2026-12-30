@@ -188,10 +188,25 @@
     <string name="about_desc">সম্পূর্ণ অফলাইন স্টুডেন্ট স্টাডি প্ল্যানার। আপনার সকল ডেটা ডিভাইসে নিরাপদে সংরক্ষিত থাকে।</string>
     <string name="developed_by">ডেভেলপার: Md. Jenadin Jenat Alif</string>
     <string name="developer_facebook">Facebook প্রোফাইল</string>
-    <string name="app_version">সংস্করণ ১.২.০</string>
+    <string name="app_version">সংস্করণ ১.৪.০</string>
     <string name="hsc_curriculum_section">এইচএসসি বিজ্ঞান সিলেবাস</string>
     <string name="hsc_curriculum_desc">আপনার আগের অগ্রগতি না মুছেই এইচএসসি বিজ্ঞানের সব বিষয় (পদার্থ, রসায়ন, জীববিজ্ঞান, উচ্চতর গণিত, আইসিটি, বাংলা, ইংরেজি) ও অধ্যায় যোগ করুন।</string>
     <string name="load_hsc_science">এইচএসসি বিজ্ঞান বিষয় ও অধ্যায় যোগ করুন</string>
     <string name="hsc_science_added">%1$dটি নতুন বিষয় ও %2$dটি অধ্যায় যোগ করা হয়েছে।</string>
     <string name="hsc_science_up_to_date">এইচএসসি বিজ্ঞানের সব বিষয় ও অধ্যায় আগেই যোগ করা আছে।</string>
+    <string name="exam_alarm_toggle">পরীক্ষার অ্যালার্ম</string>
+    <string name="exam_alarm_time">অ্যালার্মের সময়</string>
+    <string name="exam_alarm_day_of">পরীক্ষার দিন</string>
+    <string name="exam_alarm_1_day_before">১ দিন আগে</string>
+    <string name="exam_alarm_2_days_before">২ দিন আগে</string>
+    <string name="exam_alarm_3_days_before">৩ দিন আগে</string>
+    <string name="exam_alarm_7_days_before">১ সপ্তাহ আগে</string>
+    <string name="exam_alarm_preview">অ্যালার্ম বাজবে: %1$s • %2$s</string>
+    <string name="exam_alarm_on_day_short">অ্যালার্ম %1$s</string>
+    <string name="exam_alarm_1d_before_short">অ্যালার্ম %1$s (১ দিন আগে)</string>
+    <string name="exam_alarm_nd_before_short">অ্যালার্ম %1$s (%2$d দিন আগে)</string>
+    <string name="exam_alarm_notif_title">পরীক্ষার অ্যালার্ম: %1$s</string>
+    <string name="exam_alarm_notif_today">আজকে আপনার পরীক্ষা (%1$s)। শুভকামনা!</string>
+    <string name="exam_alarm_notif_tomorrow">আগামীকাল আপনার পরীক্ষা (%1$s)। রিভিশন দিন!</string>
+    <string name="exam_alarm_notif_days_left">পরীক্ষার আর %1$d দিন বাকি (%2$s)।</string>
 </resources>

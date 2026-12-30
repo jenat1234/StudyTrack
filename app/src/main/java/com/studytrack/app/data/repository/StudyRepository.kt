@@ -207,6 +207,8 @@ class StudyRepository(
     suspend fun reconcileAlarms() {
         val future = reminderDao.getFutureEnabledReminders(System.currentTimeMillis())
         alarmScheduler.scheduleAll(future)
+        val exams = examDao.getAllExams()
+        alarmScheduler.scheduleAllExamAlarms(exams)
     }
 
     // Study Sessions (Actual Study Time)
@@ -241,21 +243,37 @@ class StudyRepository(
     // Exams
     fun observeAllExams(): Flow<List<ExamEntity>> = examDao.observeAllExams()
 
-    suspend fun addExam(name: String, examDateEpochDay: Long, notes: String): Long {
-        return examDao.insert(
-            ExamEntity(
-                name = name.trim(),
-                examDateEpochDay = examDateEpochDay,
-                notes = notes.trim()
-            )
+    suspend fun addExam(
+        name: String,
+        examDateEpochDay: Long,
+        notes: String,
+        alarmEnabled: Boolean = false,
+        alarmHour: Int = 8,
+        alarmMinute: Int = 0,
+        alarmDaysBefore: Int = 0
+    ): Long {
+        val entity = ExamEntity(
+            name = name.trim(),
+            examDateEpochDay = examDateEpochDay,
+            notes = notes.trim(),
+            alarmEnabled = alarmEnabled,
+            alarmHour = alarmHour,
+            alarmMinute = alarmMinute,
+            alarmDaysBefore = alarmDaysBefore
         )
+        val id = examDao.insert(entity)
+        alarmScheduler.scheduleExamAlarm(entity.copy(id = id))
+        return id
     }
 
     suspend fun updateExam(exam: ExamEntity) {
-        examDao.update(exam.copy(name = exam.name.trim(), notes = exam.notes.trim()))
+        val updated = exam.copy(name = exam.name.trim(), notes = exam.notes.trim())
+        examDao.update(updated)
+        alarmScheduler.scheduleExamAlarm(updated)
     }
 
     suspend fun deleteExam(exam: ExamEntity) {
+        alarmScheduler.cancelExamAlarm(exam.id)
         examDao.delete(exam)
     }
 
