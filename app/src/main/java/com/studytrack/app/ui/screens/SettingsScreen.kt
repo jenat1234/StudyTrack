@@ -29,6 +29,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
@@ -39,7 +40,10 @@ import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -63,6 +67,8 @@ fun SettingsScreen(
     val themeMode by settingsViewModel.themeMode.collectAsStateWithLifecycle()
     val appLanguage by settingsViewModel.appLanguage.collectAsStateWithLifecycle()
     val dailyGoalMinutes by settingsViewModel.dailyGoalMinutes.collectAsStateWithLifecycle()
+    val geminiApiKey by settingsViewModel.geminiApiKey.collectAsStateWithLifecycle()
+    var apiKeyDraft by remember(geminiApiKey) { mutableStateOf(geminiApiKey) }
     val statusMessage by settingsViewModel.statusMessage.collectAsStateWithLifecycle()
 
     val context = LocalContext.current
@@ -247,6 +253,61 @@ fun SettingsScreen(
             }
 
             // Backup & Restore Section
+            item {
+                StudyTrackCard {
+                    Text(
+                        text = stringResource(R.string.ai_scanner_section),
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.Bold
+                    )
+                    Spacer(modifier = Modifier.height(4.dp))
+                    Text(
+                        text = stringResource(R.string.ai_scanner_desc),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    Spacer(modifier = Modifier.height(10.dp))
+                    OutlinedTextField(
+                        value = apiKeyDraft,
+                        onValueChange = { apiKeyDraft = it },
+                        label = { Text(stringResource(R.string.ai_api_key_label)) },
+                        placeholder = { Text(stringResource(R.string.ai_api_key_hint)) },
+                        visualTransformation = PasswordVisualTransformation(),
+                        singleLine = true,
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                    Spacer(modifier = Modifier.height(8.dp))
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        FilledTonalButton(
+                            onClick = {
+                                settingsViewModel.saveGeminiApiKey(
+                                    key = apiKeyDraft,
+                                    savedMsg = context.getString(R.string.ai_api_key_saved)
+                                )
+                            },
+                            modifier = Modifier.weight(1f)
+                        ) {
+                            Text(stringResource(R.string.save))
+                        }
+                        OutlinedButton(
+                            onClick = {
+                                val intent = Intent(
+                                    Intent.ACTION_VIEW,
+                                    Uri.parse("https://aistudio.google.com/apikey")
+                                )
+                                runCatching { context.startActivity(intent) }
+                            },
+                            modifier = Modifier.weight(1f)
+                        ) {
+                            Text(stringResource(R.string.ai_get_free_key))
+                        }
+                    }
+                }
+            }
+
             item {
                 StudyTrackCard {
                     Text(

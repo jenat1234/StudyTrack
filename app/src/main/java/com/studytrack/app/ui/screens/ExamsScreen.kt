@@ -1,5 +1,7 @@
 package com.studytrack.app.ui.screens
 
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -22,11 +24,14 @@ import androidx.compose.material.icons.filled.Alarm
 import androidx.compose.material.icons.filled.CalendarToday
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Edit
+import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.Event
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.Checkbox
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DatePicker
 import androidx.compose.material3.DatePickerDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -51,15 +56,21 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.studytrack.app.R
 import com.studytrack.app.data.local.entity.ExamEntity
+import com.studytrack.app.data.preferences.UserPreferences
+import com.studytrack.app.data.remote.RoutineAiScanner
+import com.studytrack.app.data.remote.ScannedExam
+import kotlinx.coroutines.launch
 import com.studytrack.app.ui.components.ConfirmDeleteDialog
 import com.studytrack.app.ui.components.StudyTrackCard
 import com.studytrack.app.ui.viewmodel.ExamItemUi
@@ -80,9 +91,49 @@ fun ExamsScreen(
 ) {
     val state by examsViewModel.uiState.collectAsStateWithLifecycle()
 
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    val userPrefs = remember { UserPreferences(context) }
+
     var showAddDialog by remember { mutableStateOf(false) }
     var editingExam by remember { mutableStateOf<ExamEntity?>(null) }
     var deletingExam by remember { mutableStateOf<ExamEntity?>(null) }
+
+    var isScanningRoutine by remember { mutableStateOf(false) }
+    var scannedResults by remember { mutableStateOf<List<ScannedExam>?>(null) }
+    var scanError by remember { mutableStateOf<String?>(null) }
+    var showMissingKeyDialog by remember { mutableStateOf(false) }
+    var quickApiKeyInput by remember { mutableStateOf("") }
+
+    val routinePickerLauncher = rememberLauncherForActivityResult(
+        ActivityResultContracts.OpenDocument()
+    ) { uri ->
+        if (uri != null) {
+            val apiKey = userPrefs.getGeminiApiKey()
+            if (apiKey.isBlank()) {
+                quickApiKeyInput = ""
+                showMissingKeyDialog = true
+            } else {
+                isScanningRoutine = true
+                scope.launch {
+                    val result = RoutineAiScanner.scanRoutine(context, apiKey, uri)
+                    isScanningRoutine = false
+                    result.fold(
+                        onSuccess = { list ->
+                            if (list.isEmpty()) {
+                                scanError = context.getString(R.string.ai_scan_empty)
+                            } else {
+                                scannedResults = list
+                            }
+                        },
+                        onFailure = { err ->
+                            scanError = err.localizedMessage ?: context.getString(R.string.ai_scan_failed)
+                        }
+                    )
+                }
+            }
+        }
+    }
 
     Scaffold(
         topBar = {
@@ -92,6 +143,22 @@ fun ExamsScreen(
                         text = stringResource(R.string.exams_title),
                         fontWeight = FontWeight.Bold
                     )
+                },
+                actions = {
+                    IconButton(onClick = {
+                        if (userPrefs.getGeminiApiKey().isBlank()) {
+                            quickApiKeyInput = ""
+                            showMissingKeyDialog = true
+                        } else {
+                            routinePickerLauncher.launch(arrayOf("application/pdf", "image/*"))
+                        }
+                    }) {
+                        Icon(
+                            imageVector = Icons.Default.AutoAwesome,
+                            contentDescription = stringResource(R.string.ai_scan_routine_button),
+                            tint = MaterialTheme.colorScheme.primary
+                        )
+                    }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
                     containerColor = MaterialTheme.colorScheme.background
@@ -281,6 +348,187 @@ fun ExamsScreen(
             onConfirm = {
                 examsViewModel.deleteExam(exam)
                 deletingExam = null
+            }
+        )
+    }
+
+    if (showMissingKeyDialog) {
+        AlertDialog(
+            onDismissRequest = { showMissingKeyDialog = false },
+            title = { Text(stringResource(R.string.ai_scanner_section)) },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Text(
+                        text = stringResource(R.string.ai_missing_key_desc),
+                        style = MaterialTheme.typography.bodySmall
+                    )
+                    OutlinedTextField(
+                        value = quickApiKeyInput,
+                        onValueChange = { quickApiKeyInput = it },
+                        label = { Text(stringResource(R.string.ai_api_key_label)) },
+                        placeholder = { Text(stringResource(R.string.ai_api_key_hint)) },
+                        singleLine = true,
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                }
+            },
+            confirmButton = {
+                Button(
+                    enabled = quickApiKeyInput.isNotBlank(),
+                    onClick = {
+                        userPrefs.setGeminiApiKey(quickApiKeyInput)
+                        showMissingKeyDialog = false
+                        routinePickerLauncher.launch(arrayOf("application/pdf", "image/*"))
+                    }
+                ) {
+                    Text(stringResource(R.string.ai_save_and_scan))
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { showMissingKeyDialog = false }) {
+                    Text(stringResource(R.string.cancel))
+                }
+            }
+        )
+    }
+
+    if (isScanningRoutine) {
+        AlertDialog(
+            onDismissRequest = {},
+            title = { Text(stringResource(R.string.ai_scanning_title)) },
+            text = {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(14.dp)
+                ) {
+                    CircularProgressIndicator(modifier = Modifier.size(28.dp))
+                    Text(stringResource(R.string.ai_scanning_desc))
+                }
+            },
+            confirmButton = {}
+        )
+    }
+
+    scanError?.let { msg ->
+        AlertDialog(
+            onDismissRequest = { scanError = null },
+            title = { Text(stringResource(R.string.ai_scan_error_title)) },
+            text = { Text(msg) },
+            confirmButton = {
+                TextButton(onClick = { scanError = null }) {
+                    Text(stringResource(R.string.ok))
+                }
+            }
+        )
+    }
+
+    scannedResults?.let { list ->
+        var selectedIndices by remember(list) { mutableStateOf(list.indices.toSet()) }
+        var enableAlarmsForAll by remember(list) { mutableStateOf(true) }
+        var defaultDaysBefore by remember(list) { mutableIntStateOf(0) }
+
+        val daysBeforeOptions = listOf(
+            0 to R.string.exam_alarm_day_of,
+            1 to R.string.exam_alarm_1_day_before,
+            2 to R.string.exam_alarm_2_days_before
+        )
+
+        AlertDialog(
+            onDismissRequest = { scannedResults = null },
+            title = { Text(stringResource(R.string.ai_scan_preview_title, list.size)) },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.SpaceBetween
+                    ) {
+                        Text(
+                            text = stringResource(R.string.exam_alarm_toggle),
+                            style = MaterialTheme.typography.bodyMedium,
+                            fontWeight = FontWeight.Medium
+                        )
+                        Switch(
+                            checked = enableAlarmsForAll,
+                            onCheckedChange = { enableAlarmsForAll = it }
+                        )
+                    }
+                    if (enableAlarmsForAll) {
+                        LazyRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                            items(items = daysBeforeOptions, key = { it.first }) { (d, labelRes) ->
+                                FilterChip(
+                                    selected = defaultDaysBefore == d,
+                                    onClick = { defaultDaysBefore = d },
+                                    label = { Text(stringResource(labelRes)) }
+                                )
+                            }
+                        }
+                    }
+                    LazyColumn(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(220.dp),
+                        verticalArrangement = Arrangement.spacedBy(4.dp)
+                    ) {
+                        items(items = list.withIndex().toList(), key = { it.index }) { (idx, item) ->
+                            val isChecked = idx in selectedIndices
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Checkbox(
+                                    checked = isChecked,
+                                    onCheckedChange = { checked ->
+                                        selectedIndices = if (checked) {
+                                            selectedIndices + idx
+                                        } else {
+                                            selectedIndices - idx
+                                        }
+                                    }
+                                )
+                                Column(modifier = Modifier.weight(1f)) {
+                                    Text(
+                                        text = item.name,
+                                        style = MaterialTheme.typography.bodyMedium,
+                                        fontWeight = FontWeight.SemiBold
+                                    )
+                                    Text(
+                                        text = "${DateTimeUtils.formatMediumDate(LocalDate.ofEpochDay(item.dateEpochDay))} • ${formatAlarmTime(item.alarmHour, item.alarmMinute)}",
+                                        style = MaterialTheme.typography.labelSmall,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                                    )
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            confirmButton = {
+                Button(
+                    enabled = selectedIndices.isNotEmpty(),
+                    onClick = {
+                        selectedIndices.sorted().forEach { idx ->
+                            val e = list[idx]
+                            examsViewModel.addExam(
+                                name = e.name,
+                                examDateEpochDay = e.dateEpochDay,
+                                notes = e.notes,
+                                alarmEnabled = enableAlarmsForAll,
+                                alarmHour = e.alarmHour,
+                                alarmMinute = e.alarmMinute,
+                                alarmDaysBefore = defaultDaysBefore
+                            )
+                        }
+                        scannedResults = null
+                    }
+                ) {
+                    Text(stringResource(R.string.ai_add_selected, selectedIndices.size))
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { scannedResults = null }) {
+                    Text(stringResource(R.string.cancel))
+                }
             }
         )
     }

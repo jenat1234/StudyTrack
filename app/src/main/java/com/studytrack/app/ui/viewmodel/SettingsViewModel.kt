@@ -26,6 +26,7 @@ class SettingsViewModel(
     val themeMode: StateFlow<ThemeMode> = userPreferences.themeMode
     val appLanguage: StateFlow<AppLanguage> = userPreferences.appLanguage
     val dailyGoalMinutes: StateFlow<Int> = userPreferences.dailyGoalMinutes
+    val geminiApiKey: StateFlow<String> = userPreferences.geminiApiKey
 
     private val _statusMessage = MutableStateFlow<String?>(null)
     val statusMessage: StateFlow<String?> = _statusMessage.asStateFlow()
@@ -42,6 +43,11 @@ class SettingsViewModel(
             LocaleListCompat.forLanguageTags(language.tag)
         }
         AppCompatDelegate.setApplicationLocales(locales)
+    }
+
+    fun saveGeminiApiKey(key: String, savedMsg: String) {
+        userPreferences.setGeminiApiKey(key)
+        _statusMessage.value = savedMsg
     }
 
     fun setDailyGoalMinutes(minutes: Int) {

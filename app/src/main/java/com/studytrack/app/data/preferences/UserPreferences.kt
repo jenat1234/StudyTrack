@@ -27,6 +27,9 @@ class UserPreferences(context: Context) {
     private val _dailyGoalMinutes = MutableStateFlow(prefs.getInt(KEY_DAILY_GOAL_MINUTES, 120))
     val dailyGoalMinutes: StateFlow<Int> = _dailyGoalMinutes.asStateFlow()
 
+    private val _geminiApiKey = MutableStateFlow(prefs.getString(KEY_GEMINI_API_KEY, "") ?: "")
+    val geminiApiKey: StateFlow<String> = _geminiApiKey.asStateFlow()
+
     private fun loadThemeMode(): ThemeMode {
         val raw = prefs.getString(KEY_THEME_MODE, ThemeMode.SYSTEM.name) ?: ThemeMode.SYSTEM.name
         return runCatching { ThemeMode.valueOf(raw) }.getOrDefault(ThemeMode.SYSTEM)
@@ -53,6 +56,14 @@ class UserPreferences(context: Context) {
         _dailyGoalMinutes.value = safe
     }
 
+    fun getGeminiApiKey(): String = prefs.getString(KEY_GEMINI_API_KEY, "") ?: ""
+
+    fun setGeminiApiKey(key: String) {
+        val clean = key.trim()
+        prefs.edit().putString(KEY_GEMINI_API_KEY, clean).apply()
+        _geminiApiKey.value = clean
+    }
+
     fun isHscScienceSeededV120(): Boolean =
         prefs.getBoolean(KEY_HSC_SCIENCE_SEEDED_V120, false)
 
@@ -65,5 +76,6 @@ class UserPreferences(context: Context) {
         private const val KEY_APP_LANGUAGE = "app_language"
         private const val KEY_DAILY_GOAL_MINUTES = "daily_goal_minutes"
         private const val KEY_HSC_SCIENCE_SEEDED_V120 = "hsc_science_seeded_v120"
+        private const val KEY_GEMINI_API_KEY = "gemini_api_key" 
     }
 }
