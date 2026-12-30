@@ -188,7 +188,7 @@
     <string name="about_desc">Offline-first student study planner. All data is stored locally on your device.</string>
     <string name="developed_by">Developed by Md. Jenadin Jenat Alif</string>
     <string name="developer_facebook">Facebook Profile</string>
-    <string name="app_version">Version 1.5.0</string>
+    <string name="app_version">Version 1.6.2</string>
     <string name="hsc_curriculum_section">HSC Science Curriculum</string>
     <string name="hsc_curriculum_desc">Add all Bangladesh HSC Science subjects (Physics, Chemistry, Biology, Higher Math, ICT, Bangla, English) with chapters without removing your existing progress.</string>
     <string name="load_hsc_science">Add HSC Science Subjects &amp; Chapters</string>
@@ -218,11 +218,15 @@
     <string name="ai_scan_routine_button">Scan Routine (PDF/JPG)</string>
     <string name="ai_missing_key_desc">Enter your free Google AI Studio Gemini API key to scan PDF or image routines automatically. It is stored only on your device.</string>
     <string name="ai_save_and_scan">Save &amp; Pick File</string>
-    <string name="ai_scanning_title">Scanning Routine…</string>
-    <string name="ai_scanning_desc">AI is reading exam dates and times from your file.</string>
+    <string name="ai_scanning_title">StudyTrack AI is analyzing…</string>
+    <string name="ai_scanning_desc">Extracting exam names, dates, and alarm times from your routine…</string>
     <string name="ai_scan_error_title">Scan Failed</string>
     <string name="ai_scan_failed">Could not scan this routine. Check your API key and internet connection.</string>
     <string name="ai_scan_empty">No exams were detected in this file. Try a clearer photo or PDF.</string>
     <string name="ai_scan_preview_title">Found %1$d Exams</string>
     <string name="ai_add_selected">Add %1$d Exams</string>
+    <string name="ai_proxy_url_label">Cloudflare Worker URL (Recommended)</string>
+    <string name="ai_proxy_url_hint">https://studytrack-ai.yourname.workers.dev</string>
+    <string name="ai_save_proxy_url">Save Backend URL</string>
+    <string name="ai_proxy_url_saved">AI Backend URL saved.</string>
 </resources>

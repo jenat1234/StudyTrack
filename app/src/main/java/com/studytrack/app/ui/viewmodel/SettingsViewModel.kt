@@ -27,6 +27,7 @@ class SettingsViewModel(
     val appLanguage: StateFlow<AppLanguage> = userPreferences.appLanguage
     val dailyGoalMinutes: StateFlow<Int> = userPreferences.dailyGoalMinutes
     val geminiApiKey: StateFlow<String> = userPreferences.geminiApiKey
+    val routineProxyUrl: StateFlow<String> = userPreferences.routineProxyUrl
 
     private val _statusMessage = MutableStateFlow<String?>(null)
     val statusMessage: StateFlow<String?> = _statusMessage.asStateFlow()
@@ -43,6 +44,11 @@ class SettingsViewModel(
             LocaleListCompat.forLanguageTags(language.tag)
         }
         AppCompatDelegate.setApplicationLocales(locales)
+    }
+
+    fun saveRoutineProxyUrl(url: String, savedMsg: String) {
+        userPreferences.setRoutineProxyUrl(url)
+        _statusMessage.value = savedMsg
     }
 
     fun saveGeminiApiKey(key: String, savedMsg: String) {

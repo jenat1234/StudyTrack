@@ -109,14 +109,15 @@ fun ExamsScreen(
         ActivityResultContracts.OpenDocument()
     ) { uri ->
         if (uri != null) {
+            val proxyUrl = userPrefs.getRoutineProxyUrl()
             val apiKey = userPrefs.getGeminiApiKey()
-            if (apiKey.isBlank()) {
+            if (proxyUrl.isBlank() && apiKey.isBlank()) {
                 quickApiKeyInput = ""
                 showMissingKeyDialog = true
             } else {
                 isScanningRoutine = true
                 scope.launch {
-                    val result = RoutineAiScanner.scanRoutine(context, apiKey, uri)
+                    val result = RoutineAiScanner.scanRoutine(context, proxyUrl, apiKey, uri)
                     isScanningRoutine = false
                     result.fold(
                         onSuccess = { list ->
@@ -146,7 +147,7 @@ fun ExamsScreen(
                 },
                 actions = {
                     IconButton(onClick = {
-                        if (userPrefs.getGeminiApiKey().isBlank()) {
+                        if (userPrefs.getRoutineProxyUrl().isBlank() && userPrefs.getGeminiApiKey().isBlank()) {
                             quickApiKeyInput = ""
                             showMissingKeyDialog = true
                         } else {
@@ -395,14 +396,37 @@ fun ExamsScreen(
     if (isScanningRoutine) {
         AlertDialog(
             onDismissRequest = {},
-            title = { Text(stringResource(R.string.ai_scanning_title)) },
+            title = null,
             text = {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(14.dp)
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(vertical = 12.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(14.dp)
                 ) {
-                    CircularProgressIndicator(modifier = Modifier.size(28.dp))
-                    Text(stringResource(R.string.ai_scanning_desc))
+                    CircularProgressIndicator(modifier = Modifier.size(44.dp))
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(6.dp)
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.AutoAwesome,
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.primary,
+                            modifier = Modifier.size(20.dp)
+                        )
+                        Text(
+                            text = stringResource(R.string.ai_scanning_title),
+                            style = MaterialTheme.typography.titleMedium,
+                            fontWeight = FontWeight.Bold
+                        )
+                    }
+                    Text(
+                        text = stringResource(R.string.ai_scanning_desc),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
                 }
             },
             confirmButton = {}

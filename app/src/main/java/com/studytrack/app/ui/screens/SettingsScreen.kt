@@ -68,6 +68,8 @@ fun SettingsScreen(
     val appLanguage by settingsViewModel.appLanguage.collectAsStateWithLifecycle()
     val dailyGoalMinutes by settingsViewModel.dailyGoalMinutes.collectAsStateWithLifecycle()
     val geminiApiKey by settingsViewModel.geminiApiKey.collectAsStateWithLifecycle()
+    val routineProxyUrl by settingsViewModel.routineProxyUrl.collectAsStateWithLifecycle()
+    var proxyUrlDraft by remember(routineProxyUrl) { mutableStateOf(routineProxyUrl) }
     var apiKeyDraft by remember(geminiApiKey) { mutableStateOf(geminiApiKey) }
     val statusMessage by settingsViewModel.statusMessage.collectAsStateWithLifecycle()
 
@@ -266,6 +268,29 @@ fun SettingsScreen(
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
+                    Spacer(modifier = Modifier.height(10.dp))
+                    OutlinedTextField(
+                        value = proxyUrlDraft,
+                        onValueChange = { proxyUrlDraft = it },
+                        label = { Text(stringResource(R.string.ai_proxy_url_label)) },
+                        placeholder = { Text(stringResource(R.string.ai_proxy_url_hint)) },
+                        singleLine = true,
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                    Spacer(modifier = Modifier.height(6.dp))
+                    FilledTonalButton(
+                        onClick = {
+                            settingsViewModel.saveRoutineProxyUrl(
+                                url = proxyUrlDraft,
+                                savedMsg = context.getString(R.string.ai_proxy_url_saved)
+                            )
+                        },
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Text(stringResource(R.string.ai_save_proxy_url))
+                    }
+                    Spacer(modifier = Modifier.height(10.dp))
+                    HorizontalDivider()
                     Spacer(modifier = Modifier.height(10.dp))
                     OutlinedTextField(
                         value = apiKeyDraft,
